@@ -4,7 +4,7 @@
   <strong>简体中文</strong> · <a href="./README.en.md">English</a> · <a href="./docs/gallery.md">图解</a> · <a href="https://github.com/AIKingz/frontend-design-skills/releases/latest/download/frontend-design-skills.zip"><strong>下载 ZIP</strong></a> · <a href="https://github.com/AIKingz/frontend-design-skills/releases">版本</a>
 </p>
 
-**让 Codex 和 Claude Code 按设计规范生成和审查前端页面。** 6 个独立的中文 Skills，每份都附有官方出处、宽窄屏示例和审查清单。
+**让 AI 按设计规范生成和审查前端页面。** 6 个独立的中文 Skills，每份都附有官方出处、宽窄屏示例和审查清单。
 
 ```sh
 npx skills add AIKingz/frontend-design-skills
