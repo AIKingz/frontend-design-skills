@@ -1,70 +1,120 @@
-# 前端设计规范 Skills
+# ![Frontend Design Skills](./docs/images/cover.png)
 
-用六套设计系统指导 AI 生成页面、调整布局和审查现有界面。每套规范都是一份独立的中文 `SKILL.md`，可以只装项目需要的那一套。
+<p align="center">
+  <strong>简体中文</strong> · <a href="./README.en.md">English</a> · <a href="./docs/gallery.md">图解</a> · <a href="https://github.com/AIKingz/frontend-design-skills/releases/latest/download/frontend-design-skills.zip"><strong>下载 ZIP</strong></a> · <a href="https://github.com/AIKingz/frontend-design-skills/releases">版本</a>
+</p>
 
-**[下载全部 6 个 Skills（ZIP）](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/frontend-design-skills.zip)** · [查看版本记录](https://github.com/AIKingz/frontend-design-skills/releases) · [浏览全部 Skills](./skills/)
+**让 Codex 和 Claude Code 按设计规范生成和审查前端页面。** 6 个独立的中文 Skills，每份都附有官方出处、宽窄屏示例和审查清单。
 
-## 哪套适合你的页面
+```sh
+npx skills add AIKingz/frontend-design-skills
+```
 
-已有项目优先沿用正在使用的设计系统。新项目可以从下表选一个最接近的任务，点技能名查看全部规则和宽窄屏线框。
+在项目根目录运行，按提示选择技能和客户端。也可[单独下载](#按需下载)，手动安装无需 Node.js。
 
-| 设计系统 | Skill | 它会帮你判断什么 |
-| --- | --- | --- |
-| Apple HIG | [apple-hig-layout](./skills/apple-hig-layout/SKILL.md) | 文档库从三栏收成一栏，怎样保留当前文档、上级路径和编辑状态？ |
-| Google Material 3 | [material-3-layout](./skills/material-3-layout/SKILL.md) | 收件箱、编辑器和图库，分别适合列表详情、辅助窗格还是信息流？ |
-| Microsoft Fluent 2 | [fluent-2-layout](./skills/fluent-2-layout/SKILL.md) | 办公界面缩窄后，哪些命令可收入菜单，哪些字段必须留下？ |
-| IBM Carbon | [carbon-spacing](./skills/carbon-spacing/SKILL.md) | 指标、带标签的筛选框和表格同页时，如何选择列槽并对齐文字？ |
-| Atlassian Design System | [atlassian-spacing](./skills/atlassian-spacing/SKILL.md) | 目录、长文和看板如何切换内容宽度，侧面板打开后卡片如何重排？ |
-| Ant Design | [ant-design-layout](./skills/ant-design-layout/SKILL.md) | 24 栅格、侧栏折叠、横向表单和金额列怎样配合？ |
+## 同一张工单，六种布局
 
-## 快速开始
+客服正在处理 **#204 导出失败**。窗口从桌面宽度缩到手机宽度，哪些信息必须留下？下图用虚构数据演示六个具体取舍。**点图查看提示词和验收方法**，点设计系统名称查看技能原文。
 
-1. [下载压缩包](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/frontend-design-skills.zip)并解压，打开其中的 `skills/` 目录。
-2. 将所选的**技能文件夹**放到下表中任一目标目录。安装全部时复制 `skills/` 下的六个子目录。遇到同名文件夹先比较内容，避免覆盖本地修改。
-3. 在目标项目中启动客户端，用技能名发出请求。如果列表没有更新，重新启动客户端再检查目录层级。
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./docs/gallery.md#apple-hig"><img width="100%" src="./docs/images/apple-hig-layout.png" alt="Apple HIG · 收栏后保持位置"></a><br>
+      <a href="./skills/apple-hig-layout/SKILL.md"><strong>Apple HIG</strong></a><br>收栏后保持位置
+    </td>
+    <td width="50%" valign="top">
+      <a href="./docs/gallery.md#material-3"><img width="100%" src="./docs/images/material-3-layout.png" alt="Material 3 · 切换时保留草稿"></a><br>
+      <a href="./skills/material-3-layout/SKILL.md"><strong>Material 3</strong></a><br>切换时保留草稿
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./docs/gallery.md#fluent-2"><img width="100%" src="./docs/images/fluent-2-layout.png" alt="Fluent 2 · 收起次要命令"></a><br>
+      <a href="./skills/fluent-2-layout/SKILL.md"><strong>Fluent 2</strong></a><br>收起次要命令
+    </td>
+    <td width="50%" valign="top">
+      <a href="./docs/gallery.md#ibm-carbon"><img width="100%" src="./docs/images/carbon-spacing.png" alt="IBM Carbon · 区分指标与表单"></a><br>
+      <a href="./skills/carbon-spacing/SKILL.md"><strong>IBM Carbon</strong></a><br>区分指标与表单
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./docs/gallery.md#atlassian"><img width="100%" src="./docs/images/atlassian-spacing.png" alt="Atlassian · 点击移动卡片"></a><br>
+      <a href="./skills/atlassian-spacing/SKILL.md"><strong>Atlassian</strong></a><br>点击移动卡片
+    </td>
+    <td width="50%" valign="top">
+      <a href="./docs/gallery.md#ant-design"><img width="100%" src="./docs/images/ant-design-layout.png" alt="Ant Design · 从表格切到列表"></a><br>
+      <a href="./skills/ant-design-layout/SKILL.md"><strong>Ant Design</strong></a><br>从表格切到列表
+    </td>
+  </tr>
+</table>
 
-| 客户端 | 仅当前项目 | 当前用户的所有项目 | 显式调用示例 |
+图中展示同一工单的不同操作环节，均为原创布局示意。实际生成效果取决于项目、模型和输入材料。
+
+## 试一次
+
+**用 Codex 做方案** · 已安装 `material-3-layout`
+
+```text
+$material-3-layout 设计客服工单收件箱。用户正在给 #204 写回复。
+画出 390 和 1280 CSS px 两种布局，说明从宽屏切到窄屏再返回列表时，
+如何保留当前工单、筛选条件和未发送的草稿。先只给方案。
+```
+
+**用 Claude Code 做审查** · 已安装 `ant-design-layout`
+
+```text
+/ant-design-layout 审查我提供的工单列表截图和布局代码。项目用 antd 5。
+在 520 px 宽时，侧栏仍然展开，操作列被遮挡。请给出证据、最小改法和复测步骤。
+把需要实际运行才能确认的行为单列出来，先不要改代码。
+```
+
+**一条有用的审查意见会指出什么？** 例如，在 Ant Design 默认配置下，520 px 已进入 Grid 的 `xs` 范围，但 `Sider` 的 `xs` 折叠阈值为 480 px。如果要求在 576 px 以下折叠，可先核实侧栏是否配置为 `sm`，再分别用 575 和 576 px 复测。[查看 Grid 与 Sider 的断点对照](./skills/ant-design-layout/SKILL.md)
+
+## 安装到项目
+
+[Vercel Skills CLI](https://github.com/vercel-labs/skills) 1.12.2 需要 Node.js 22.20.0 或更高版本，以下安装示例在 Node.js 24 上验证。第一条只列出技能。后两条按需选一，`--copy` 会复制文件，适合不便使用符号链接的环境。
+
+```sh
+npx skills add AIKingz/frontend-design-skills --list
+```
+
+**Codex · 安装全部六个**
+
+```sh
+npx skills add AIKingz/frontend-design-skills --skill "*" --agent codex --copy
+```
+
+**Claude Code · 只装 Ant Design**
+
+```sh
+npx skills add AIKingz/frontend-design-skills --skill ant-design-layout --agent claude-code --copy
+```
+
+可替换 `--skill` 后的名称。若希望手动安装，解压后把含有 `SKILL.md` 的文件夹放到下表任选一个位置。整包中的技能位于 `skills/` 下，每个分包直接包含同名文件夹。遇到同名目录先比较内容。
+
+| 客户端 | 当前项目 | 个人目录 | 显式调用 |
 | --- | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$ant-design-layout` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/ant-design-layout` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$apple-hig-layout` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/apple-hig-layout` |
 
-例如，项目内安装一个 Codex 技能后，文件路径应为 `.agents/skills/ant-design-layout/SKILL.md`。这 6 个技能只包含 Markdown，使用指南本身无需安装脚本或组件库。
+以 Codex 为例，检查路径是否为 `.agents/skills/apple-hig-layout/SKILL.md`。如果列表还没有更新，重新打开客户端。技能本身仅包含 Markdown，无需安装前端组件库。
 
-## 试用
+## 按需下载
 
-### 生成一个页面
+| 设计系统 | 技能名与原文 | 试用 | 独立下载 |
+| --- | --- | --- | --- |
+| Apple HIG | [`apple-hig-layout`](./skills/apple-hig-layout/SKILL.md) | [图例与提示词](./docs/gallery.md#apple-hig) | [ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/apple-hig-layout.zip) |
+| Material 3 | [`material-3-layout`](./skills/material-3-layout/SKILL.md) | [图例与提示词](./docs/gallery.md#material-3) | [ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/material-3-layout.zip) |
+| Fluent 2 | [`fluent-2-layout`](./skills/fluent-2-layout/SKILL.md) | [图例与提示词](./docs/gallery.md#fluent-2) | [ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/fluent-2-layout.zip) |
+| IBM Carbon | [`carbon-spacing`](./skills/carbon-spacing/SKILL.md) | [图例与提示词](./docs/gallery.md#ibm-carbon) | [ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/carbon-spacing.zip) |
+| Atlassian | [`atlassian-spacing`](./skills/atlassian-spacing/SKILL.md) | [图例与提示词](./docs/gallery.md#atlassian) | [ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/atlassian-spacing.zip) |
+| Ant Design | [`ant-design-layout`](./skills/ant-design-layout/SKILL.md) | [图例与提示词](./docs/gallery.md#ant-design) | [ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/ant-design-layout.zip) |
 
-```text
-$material-3-layout 为客服设计一个工单收件箱。用户要连续处理多条工单，
-每条都有未发送的回复草稿。画出 390 和 1280 CSS px 的布局，
-说明打开详情、缩窄窗口和返回列表时如何保留状态。只给方案。
-```
+[全部技能 ZIP](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/frontend-design-skills.zip) · [SHA-256 校验清单](https://github.com/AIKingz/frontend-design-skills/releases/latest/download/SHA256SUMS.txt) · [历史版本](https://github.com/AIKingz/frontend-design-skills/releases)
 
-### 审查已有页面
+## 采用哪套规范
 
-```text
-/ant-design-layout 审查我提供的订单页截图和布局代码。项目使用 antd 5。
-在 520 px 宽时，侧栏仍占据内容区，金额列被截断。
-请按影响排序，指出每个问题的证据、最小改法和复测步骤。先不修改文件。
-```
+已有项目优先跟随现有组件库和主题。探索新页面时，可以拿同一份需求分别试两套规范，再确定主体系。六份文档都把 **官方明文**、**示例归纳** 和 **Web 适配建议** 分开标注，方便核对平台差异和组件版本。
 
-只提供截图时，可先检查层次、对齐和可见遮挡。要判断组件版本、断点配置、键盘顺序或返回行为，请附上相关代码或操作步骤。
-
-## 同一个问题，不同的判断方法
-
-**右侧面板打开后，三张概览卡挤在一起。**
-
-- 用 [Atlassian](./skills/atlassian-spacing/SKILL.md) 时，先区分视口和主内容区。在 1280 px 的视口中，扣除两侧面板后可能只剩 720 px。保持 12 列，把三张各跨 4 列的卡片调整为首行两张各跨 6 列，下一张跨 12 列。
-- 用 [Fluent 2](./skills/fluent-2-layout/SKILL.md) 时，先判断侧栏是否需要同时可见。如果它只展示最近动态，可移到主内容下方，把横向空间留给文件名、版本和主操作。
-
-这是同一需求在两套体系下的示例。需要比较时可以分别调用，实施时选定一个主体系，沿用项目已有的组件、主题和空间尺度。
-
-## 如何阅读各份规范
-
-| 标记 | 含义 |
-| --- | --- |
-| `[官方明文]` | 官方资料明确说明的原则、参数或平台行为，正文附来源链接 |
-| `[示例归纳]` | 从典型任务提炼的布局选择与示例数值，可随内容调整 |
-| `[Web 适配建议]` | 针对浏览器、交互和响应式实现的建议，需结合项目验证 |
-
-这是一套独立整理的中文实践指南。各设计系统名称用于标明参考来源，与相关厂商没有官方隶属或背书关系。组件行为可能随版本变化，实施时请核对项目依赖与对应官方文档。
+这是独立整理的实践指南，与各设计系统厂商没有官方隶属或背书关系。发现规则与文档不符，欢迎[附上对应版本和官方链接反馈](https://github.com/AIKingz/frontend-design-skills/issues/new)。
