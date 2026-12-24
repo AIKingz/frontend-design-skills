@@ -1,0 +1,602 @@
+/* ==========================================================================
+ * Microsoft Fluent 2 Design System — Production Web CSS Design Tokens
+ * Namespace: strictly --f2-*
+ *
+ * Basis annotations:
+ *   [官方明文]     Directly from fluent2.microsoft.design & @fluentui/tokens
+ *   [示例归纳]     Mapped from Fluent UI React v9 webLightTheme / webDarkTheme
+ *   [Web 适配建议] Standard Web CSS material / fallback adaptations
+ * ========================================================================== */
+
+:root,
+[data-theme="light"],
+.f2-theme-light {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+   * 1. Semantic Alias Color Tokens — Neutral Backgrounds [官方明文 + 示例归纳]
+   *    Light Mode hierarchy: lighter neutral surfaces draw primary focus.
+   * ------------------------------------------------------------------------ */
+  --f2-color-neutral-bg-1: #ffffff;
+  --f2-color-neutral-bg-1-hover: #f5f5f5;
+  --f2-color-neutral-bg-1-pressed: #e0e0e0;
+  --f2-color-neutral-bg-1-selected: #ebebeb;
+
+  --f2-color-neutral-bg-2: #fafafa;
+  --f2-color-neutral-bg-2-hover: #f0f0f0;
+  --f2-color-neutral-bg-2-pressed: #dbdbdb;
+  --f2-color-neutral-bg-2-selected: #e6e6e6;
+
+  --f2-color-neutral-bg-3: #f5f5f5;
+  --f2-color-neutral-bg-3-hover: #ebebeb;
+  --f2-color-neutral-bg-3-pressed: #d6d6d6;
+  --f2-color-neutral-bg-3-selected: #e0e0e0;
+
+  --f2-color-neutral-bg-4: #f0f0f0;
+  --f2-color-neutral-bg-4-hover: #fafafa;
+  --f2-color-neutral-bg-4-pressed: #f5f5f5;
+  --f2-color-neutral-bg-4-selected: #ffffff;
+
+  --f2-color-neutral-bg-5: #ebebeb;
+  --f2-color-neutral-bg-5-hover: #f5f5f5;
+  --f2-color-neutral-bg-5-pressed: #f0f0f0;
+  --f2-color-neutral-bg-5-selected: #fafafa;
+
+  --f2-color-neutral-bg-6: #e6e6e6;
+
+  --f2-color-subtle-bg: transparent;
+  --f2-color-subtle-bg-hover: #f5f5f5;
+  --f2-color-subtle-bg-pressed: #e0e0e0;
+  --f2-color-subtle-bg-selected: #ebebeb;
+
+  --f2-color-neutral-bg-disabled: #f0f0f0;
+  --f2-color-neutral-bg-inverted: #292929;
+  --f2-color-neutral-stencil-1: #e6e6e6;
+  --f2-color-neutral-stencil-2: #fafafa;
+
+  /* ------------------------------------------------------------------------
+   * 2. Semantic Alias Color Tokens — Neutral Foregrounds [官方明文 + 示例归纳]
+   * ------------------------------------------------------------------------ */
+  --f2-color-neutral-fg-1: #242424;
+  --f2-color-neutral-fg-1-hover: #242424;
+  --f2-color-neutral-fg-1-pressed: #242424;
+  --f2-color-neutral-fg-1-selected: #242424;
+
+  --f2-color-neutral-fg-2: #424242;
+  --f2-color-neutral-fg-2-hover: #242424;
+  --f2-color-neutral-fg-2-pressed: #242424;
+  --f2-color-neutral-fg-2-selected: #242424;
+
+  --f2-color-neutral-fg-3: #616161;
+  --f2-color-neutral-fg-3-hover: #424242;
+  --f2-color-neutral-fg-3-pressed: #424242;
+  --f2-color-neutral-fg-3-selected: #424242;
+
+  --f2-color-neutral-fg-4: #707070;
+  --f2-color-neutral-fg-disabled: #bdbdbd;
+  --f2-color-neutral-fg-inverted: #ffffff;
+  --f2-color-neutral-fg-on-brand: #ffffff;
+
+  /* ------------------------------------------------------------------------
+   * 3. Semantic Alias Color Tokens — Neutral Strokes & Focus [官方明文 + 示例归纳]
+   *    Keyboard Focus uses 2px outer stroke without altering control fill.
+   * ------------------------------------------------------------------------ */
+  --f2-color-neutral-stroke-1: #d1d1d1;
+  --f2-color-neutral-stroke-1-hover: #c7c7c7;
+  --f2-color-neutral-stroke-1-pressed: #b3b3b3;
+  --f2-color-neutral-stroke-1-selected: #bdbdbd;
+
+  --f2-color-neutral-stroke-2: #e0e0e0;
+  --f2-color-neutral-stroke-3: #f0f0f0;
+  --f2-color-neutral-stroke-subtle: #e0e0e0;
+  --f2-color-neutral-stroke-disabled: #e0e0e0;
+
+  --f2-color-neutral-stroke-accessible: #616161;
+  --f2-color-neutral-stroke-accessible-hover: #575757;
+  --f2-color-neutral-stroke-accessible-pressed: #4d4d4d;
+  --f2-color-neutral-stroke-accessible-selected: #0f6cbd;
+
+  --f2-color-stroke-focus-1: #ffffff;
+  --f2-color-stroke-focus-2: #000000;
+
+  /* ------------------------------------------------------------------------
+   * 4. Semantic Alias Color Tokens — Brand (Communication Blue) [官方明文 + 示例归纳]
+   *    Reserved for primary CTAs, active/selected states, and lightweight anchors.
+   * ------------------------------------------------------------------------ */
+  --f2-color-brand-bg: #0f6cbd;
+  --f2-color-brand-bg-hover: #115ea3;
+  --f2-color-brand-bg-pressed: #0c3b5e;
+  --f2-color-brand-bg-selected: #0f548c;
+
+  --f2-color-brand-bg-2: #ebf3fc;
+  --f2-color-brand-bg-2-hover: #cfe4fa;
+  --f2-color-brand-bg-2-pressed: #96c6fa;
+
+  --f2-color-compound-brand-bg: #0f6cbd;
+  --f2-color-compound-brand-bg-hover: #115ea3;
+  --f2-color-compound-brand-bg-pressed: #0f548c;
+
+  --f2-color-brand-fg-1: #0f6cbd;
+  --f2-color-brand-fg-2: #115ea3;
+  --f2-color-brand-fg-2-hover: #0f548c;
+  --f2-color-brand-fg-2-pressed: #0c3b5e;
+  --f2-color-brand-fg-link: #115ea3;
+  --f2-color-brand-fg-link-hover: #0f548c;
+  --f2-color-brand-fg-link-pressed: #0c3b5e;
+  --f2-color-brand-fg-link-selected: #115ea3;
+
+  --f2-color-brand-stroke-1: #0f6cbd;
+  --f2-color-brand-stroke-2: #b4d6fa;
+  --f2-color-compound-brand-stroke: #0f6cbd;
+  --f2-color-compound-brand-stroke-hover: #115ea3;
+  --f2-color-compound-brand-stroke-pressed: #0f548c;
+
+  /* ------------------------------------------------------------------------
+   * 5. Semantic Status Colors [官方明文 + 示例归纳]
+   *    Note: Fluent UI v9 maps Severe states via DarkOrange palette tokens.
+   * ------------------------------------------------------------------------ */
+  /* Success (Green) */
+  --f2-color-status-success-bg-1: #f1faf1;
+  --f2-color-status-success-bg-2: #9fd89f;
+  --f2-color-status-success-bg-3: #107c10;
+  --f2-color-status-success-fg-1: #0e700e;
+  --f2-color-status-success-fg-2: #094509;
+  --f2-color-status-success-fg-3: #107c10;
+  --f2-color-status-success-border-1: #9fd89f;
+  --f2-color-status-success-border-2: #107c10;
+
+  /* Warning (Orange/Amber) */
+  --f2-color-status-warning-bg-1: #fff9f5;
+  --f2-color-status-warning-bg-2: #fdcfb4;
+  --f2-color-status-warning-bg-3: #f7630c;
+  --f2-color-status-warning-fg-1: #bc4b09;
+  --f2-color-status-warning-fg-2: #8a3707;
+  --f2-color-status-warning-fg-3: #bc4b09;
+  --f2-color-status-warning-border-1: #fdcfb4;
+  --f2-color-status-warning-border-2: #bc4b09;
+
+  /* Severe (Dark Orange — Fluent UI v9 colorPaletteDarkOrange* mapping) */
+  --f2-color-status-severe-bg-1: #fdf6f3;
+  --f2-color-status-severe-bg-2: #f4bfab;
+  --f2-color-status-severe-bg-3: #da3b01;
+  --f2-color-status-severe-fg-1: #c43501;
+  --f2-color-status-severe-fg-2: #7a2101;
+  --f2-color-status-severe-fg-3: #da3b01;
+  --f2-color-status-severe-border-1: #f4bfab;
+  --f2-color-status-severe-border-2: #da3b01;
+
+  /* Danger (Red) */
+  --f2-color-status-danger-bg-1: #fdf3f4;
+  --f2-color-status-danger-bg-2: #eeacb2;
+  --f2-color-status-danger-bg-3: #c50f1f;
+  --f2-color-status-danger-fg-1: #b10e1c;
+  --f2-color-status-danger-fg-2: #6e0811;
+  --f2-color-status-danger-fg-3: #c50f1f;
+  --f2-color-status-danger-border-1: #eeacb2;
+  --f2-color-status-danger-border-2: #c50f1f;
+
+  /* ------------------------------------------------------------------------
+   * 6. Shared Accent Palette Reference (Avatars, Calendars, Badges) [示例归纳]
+   * ------------------------------------------------------------------------ */
+  --f2-color-shared-blue-bg: #ebf3fc;
+  --f2-color-shared-blue-fg: #0078d4;
+  --f2-color-shared-teal-bg: #eff9f9;
+  --f2-color-shared-teal-fg: #038387;
+  --f2-color-shared-forest-bg: #f1faf1;
+  --f2-color-shared-forest-fg: #498205;
+  --f2-color-shared-berry-bg: #fdf5fc;
+  --f2-color-shared-berry-fg: #c239b3;
+  --f2-color-shared-purple-bg: #f6f4fb;
+  --f2-color-shared-purple-fg: #5c2e91;
+  --f2-color-shared-pumpkin-bg: #fdf6f0;
+  --f2-color-shared-pumpkin-fg: #ca5010;
+  --f2-color-shared-marigold-bg: #fefbf4;
+  --f2-color-shared-marigold-fg: #eaa300;
+  --f2-color-shared-burgundy-bg: #fbf2f4;
+  --f2-color-shared-burgundy-fg: #a4262c;
+  --f2-color-shared-steel-bg: #eff4f9;
+  --f2-color-shared-steel-fg: #005b70;
+  --f2-color-shared-anchor-bg: #f2f4f6;
+  --f2-color-shared-anchor-fg: #394146;
+
+  /* ------------------------------------------------------------------------
+   * 7. Typography — Font Stacks & 16-Level Web Type Ramp [官方明文 + Web 适配建议]
+   * ------------------------------------------------------------------------ */
+  --f2-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --f2-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+  --f2-font-numeric: "Segoe UI Variable", "Segoe UI", sans-serif;
+
+  --f2-font-weight-regular: 400;
+  --f2-font-weight-medium: 500;
+  --f2-font-weight-semibold: 600;
+  --f2-font-weight-bold: 700;
+
+  /* 16 Official Fluent 2 Web Type Ramp Levels [官方明文] */
+  --f2-font-size-caption-2: 10px;
+  --f2-line-height-caption-2: 14px;
+  --f2-font-weight-caption-2: 400;
+  --f2-font-weight-caption-2-strong: 600;
+
+  --f2-font-size-caption-1: 12px;
+  --f2-line-height-caption-1: 16px;
+  --f2-font-weight-caption-1: 400;
+  --f2-font-weight-caption-1-strong: 600;
+  --f2-font-weight-caption-1-stronger: 700;
+
+  --f2-font-size-body-1: 14px;
+  --f2-line-height-body-1: 20px;
+  --f2-font-weight-body-1: 400;
+  --f2-font-weight-body-1-strong: 600;
+  --f2-font-weight-body-1-stronger: 700;
+
+  --f2-font-size-subtitle-2: 16px;
+  --f2-line-height-subtitle-2: 22px;
+  --f2-font-weight-subtitle-2: 600;
+  --f2-font-weight-subtitle-2-stronger: 700;
+
+  --f2-font-size-subtitle-1: 20px;
+  --f2-line-height-subtitle-1: 26px;
+  --f2-font-weight-subtitle-1: 600;
+
+  --f2-font-size-title-3: 24px;
+  --f2-line-height-title-3: 32px;
+  --f2-font-weight-title-3: 600;
+
+  --f2-font-size-title-2: 28px;
+  --f2-line-height-title-2: 36px;
+  --f2-font-weight-title-2: 600;
+
+  --f2-font-size-title-1: 32px;
+  --f2-line-height-title-1: 40px;
+  --f2-font-weight-title-1: 600;
+
+  --f2-font-size-large-title: 40px;
+  --f2-line-height-large-title: 52px;
+  --f2-font-weight-large-title: 600;
+
+  --f2-font-size-display: 68px;
+  --f2-line-height-display: 92px;
+  --f2-font-weight-display: 600;
+
+  /* ------------------------------------------------------------------------
+   * 8. Global 4px Spacing Ramp (sizeNone – size560) [官方明文]
+   *    2px / 6px / 10px calibrate extra icon padding onto the 4px grid.
+   * ------------------------------------------------------------------------ */
+  --f2-size-none: 0px;
+  --f2-size-20: 2px;
+  --f2-size-40: 4px;
+  --f2-size-60: 6px;
+  --f2-size-80: 8px;
+  --f2-size-100: 10px;
+  --f2-size-120: 12px;
+  --f2-size-160: 16px;
+  --f2-size-200: 20px;
+  --f2-size-240: 24px;
+  --f2-size-280: 28px;
+  --f2-size-320: 32px;
+  --f2-size-360: 36px;
+  --f2-size-400: 40px;
+  --f2-size-480: 48px;
+  --f2-size-520: 52px;
+  --f2-size-560: 56px;
+
+  /* Semantic Horizontal / Vertical Spacing Aliases [官方明文 + 示例归纳] */
+  --f2-space-h-none: var(--f2-size-none);
+  --f2-space-h-xxs: var(--f2-size-20);
+  --f2-space-h-xs: var(--f2-size-40);
+  --f2-space-h-s-nudge: var(--f2-size-60);
+  --f2-space-h-s: var(--f2-size-80);
+  --f2-space-h-m-nudge: var(--f2-size-100);
+  --f2-space-h-m: var(--f2-size-120);
+  --f2-space-h-l: var(--f2-size-160);
+  --f2-space-h-xl: var(--f2-size-200);
+  --f2-space-h-xxl: var(--f2-size-240);
+  --f2-space-h-xxxl: var(--f2-size-320);
+
+  --f2-space-v-none: var(--f2-size-none);
+  --f2-space-v-xxs: var(--f2-size-20);
+  --f2-space-v-xs: var(--f2-size-40);
+  --f2-space-v-s-nudge: var(--f2-size-60);
+  --f2-space-v-s: var(--f2-size-80);
+  --f2-space-v-m-nudge: var(--f2-size-100);
+  --f2-space-v-m: var(--f2-size-120);
+  --f2-space-v-l: var(--f2-size-160);
+  --f2-space-v-xl: var(--f2-size-200);
+  --f2-space-v-xxl: var(--f2-size-240);
+  --f2-space-v-xxxl: var(--f2-size-320);
+
+  /* Minimum Touch Target Sizes [官方明文] */
+  --f2-touch-target-web: 44px;
+  --f2-touch-target-android: 48px;
+
+  /* ------------------------------------------------------------------------
+   * 9. Corner Radius & Stroke Thickness [官方明文]
+   * ------------------------------------------------------------------------ */
+  --f2-radius-none: 0px;
+  --f2-radius-sm: 2px;
+  --f2-radius-md: 4px;
+  --f2-radius-lg: 8px;
+  --f2-radius-xl: 12px;
+  --f2-radius-pill: 9999px;
+  --f2-radius-circle: 50%;
+
+  --f2-stroke-thin: 1px;
+  --f2-stroke-thick: 2px;
+  --f2-stroke-thicker: 3px;
+  --f2-stroke-thickest: 4px;
+
+  /* ------------------------------------------------------------------------
+   * 10. Low & High Elevation Shadow Ramp — Light Mode [官方明文 + 示例归纳]
+   *     Dual-layer: ambient (top) + directional key (bottom).
+   * ------------------------------------------------------------------------ */
+  --f2-shadow-2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --f2-shadow-4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+  --f2-shadow-8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+  --f2-shadow-16: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+  --f2-shadow-28: 0 0 8px rgba(0, 0, 0, 0.12), 0 14px 28px rgba(0, 0, 0, 0.14);
+  --f2-shadow-64: 0 0 8px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.14);
+
+  /* Brand / Colored Surface Shadows (luminosity-adjusted) [官方明文 + 示例归纳] */
+  --f2-shadow-2-brand: 0 0 2px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --f2-shadow-4-brand: 0 0 2px rgba(0, 0, 0, 0.30), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --f2-shadow-8-brand: 0 0 2px rgba(0, 0, 0, 0.30), 0 4px 8px rgba(0, 0, 0, 0.25);
+  --f2-shadow-16-brand: 0 0 2px rgba(0, 0, 0, 0.30), 0 8px 16px rgba(0, 0, 0, 0.25);
+  --f2-shadow-28-brand: 0 0 8px rgba(0, 0, 0, 0.30), 0 14px 28px rgba(0, 0, 0, 0.25);
+  --f2-shadow-64-brand: 0 0 8px rgba(0, 0, 0, 0.30), 0 32px 64px rgba(0, 0, 0, 0.25);
+
+  /* ------------------------------------------------------------------------
+   * 11. Materials — Acrylic, Mica & Smoke [官方明文 + Web 适配建议]
+   *     Smoke is ALWAYS translucent black (not mode-aware).
+   * ------------------------------------------------------------------------ */
+  --f2-material-acrylic-bg: rgba(252, 252, 252, 0.85);
+  --f2-material-acrylic-blur: 24px;
+  --f2-material-acrylic-saturate: 180%;
+  --f2-material-acrylic-border: rgba(0, 0, 0, 0.06);
+
+  --f2-material-mica-bg: #f3f3f3;
+  --f2-material-mica-alt-bg: #eaeaea;
+
+  --f2-material-smoke-bg: rgba(0, 0, 0, 0.40);
+
+  /* ------------------------------------------------------------------------
+   * 12. Motion Durations (50ms – 500ms) & Curves [官方明文 + 示例归纳]
+   * ------------------------------------------------------------------------ */
+  --f2-duration-ultra-fast: 50ms;
+  --f2-duration-faster: 100ms;
+  --f2-duration-fast: 150ms;
+  --f2-duration-normal: 200ms;
+  --f2-duration-gentle: 250ms;
+  --f2-duration-slow: 300ms;
+  --f2-duration-slower: 400ms;
+  --f2-duration-ultra-slow: 500ms;
+
+  --f2-curve-accelerate-max: cubic-bezier(0.9, 0.1, 1, 0.2);
+  --f2-curve-accelerate-mid: cubic-bezier(1, 0, 1, 1);
+  --f2-curve-accelerate-min: cubic-bezier(0.8, 0, 0.78, 1);
+  --f2-curve-decelerate-max: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --f2-curve-decelerate-mid: cubic-bezier(0, 0, 0, 1);
+  --f2-curve-decelerate-min: cubic-bezier(0.33, 0, 0.1, 1);
+  --f2-curve-easy-ease-max: cubic-bezier(0.8, 0, 0.2, 1);
+  --f2-curve-easy-ease: cubic-bezier(0.33, 0, 0.67, 1);
+  --f2-curve-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ------------------------------------------------------------------------
+   * 13. Z-Index Layer Scale [Web 适配建议]
+   * ------------------------------------------------------------------------ */
+  --f2-z-base: 0;
+  --f2-z-sticky: 100;
+  --f2-z-drawer: 200;
+  --f2-z-popover: 300;
+  --f2-z-dialog: 400;
+  --f2-z-toast: 500;
+  --f2-z-tooltip: 600;
+}
+
+/* ==========================================================================
+ * Dark Mode Semantic Overrides [官方明文 + 示例归纳]
+ * Activate via <html data-theme="dark"> or .f2-theme-dark
+ * ========================================================================== */
+[data-theme="dark"],
+.f2-theme-dark {
+  color-scheme: dark;
+
+  /* Neutral Backgrounds (higher focus surfaces become lighter dark grays) */
+  --f2-color-neutral-bg-1: #292929;
+  --f2-color-neutral-bg-1-hover: #3d3d3d;
+  --f2-color-neutral-bg-1-pressed: #1f1f1f;
+  --f2-color-neutral-bg-1-selected: #383838;
+
+  --f2-color-neutral-bg-2: #1f1f1f;
+  --f2-color-neutral-bg-2-hover: #333333;
+  --f2-color-neutral-bg-2-pressed: #141414;
+  --f2-color-neutral-bg-2-selected: #2e2e2e;
+
+  --f2-color-neutral-bg-3: #141414;
+  --f2-color-neutral-bg-3-hover: #292929;
+  --f2-color-neutral-bg-3-pressed: #0a0a0a;
+  --f2-color-neutral-bg-3-selected: #242424;
+
+  --f2-color-neutral-bg-4: #0a0a0a;
+  --f2-color-neutral-bg-4-hover: #1f1f1f;
+  --f2-color-neutral-bg-4-pressed: #000000;
+  --f2-color-neutral-bg-4-selected: #1a1a1a;
+
+  --f2-color-neutral-bg-5: #000000;
+  --f2-color-neutral-bg-5-hover: #141414;
+  --f2-color-neutral-bg-5-pressed: #050505;
+  --f2-color-neutral-bg-5-selected: #0f0f0f;
+
+  --f2-color-neutral-bg-6: #333333;
+
+  --f2-color-subtle-bg: transparent;
+  --f2-color-subtle-bg-hover: #383838;
+  --f2-color-subtle-bg-pressed: #2e2e2e;
+  --f2-color-subtle-bg-selected: #333333;
+
+  --f2-color-neutral-bg-disabled: #141414;
+  --f2-color-neutral-bg-inverted: #ffffff;
+  --f2-color-neutral-stencil-1: #575757;
+  --f2-color-neutral-stencil-2: #333333;
+
+  /* Neutral Foregrounds */
+  --f2-color-neutral-fg-1: #ffffff;
+  --f2-color-neutral-fg-1-hover: #ffffff;
+  --f2-color-neutral-fg-1-pressed: #ffffff;
+  --f2-color-neutral-fg-1-selected: #ffffff;
+
+  --f2-color-neutral-fg-2: #d6d6d6;
+  --f2-color-neutral-fg-2-hover: #ffffff;
+  --f2-color-neutral-fg-2-pressed: #ffffff;
+  --f2-color-neutral-fg-2-selected: #ffffff;
+
+  --f2-color-neutral-fg-3: #adadad;
+  --f2-color-neutral-fg-3-hover: #d6d6d6;
+  --f2-color-neutral-fg-3-pressed: #d6d6d6;
+  --f2-color-neutral-fg-3-selected: #d6d6d6;
+
+  --f2-color-neutral-fg-4: #999999;
+  --f2-color-neutral-fg-disabled: #5c5c5c;
+  --f2-color-neutral-fg-inverted: #242424;
+  --f2-color-neutral-fg-on-brand: #ffffff;
+
+  /* Neutral Strokes & Focus */
+  --f2-color-neutral-stroke-1: #666666;
+  --f2-color-neutral-stroke-1-hover: #757575;
+  --f2-color-neutral-stroke-1-pressed: #6b6b6b;
+  --f2-color-neutral-stroke-1-selected: #707070;
+
+  --f2-color-neutral-stroke-2: #525252;
+  --f2-color-neutral-stroke-3: #3d3d3d;
+  --f2-color-neutral-stroke-subtle: #0a0a0a;
+  --f2-color-neutral-stroke-disabled: #424242;
+
+  --f2-color-neutral-stroke-accessible: #adadad;
+  --f2-color-neutral-stroke-accessible-hover: #bdbdbd;
+  --f2-color-neutral-stroke-accessible-pressed: #b3b3b3;
+  --f2-color-neutral-stroke-accessible-selected: #479ef5;
+
+  --f2-color-stroke-focus-1: #000000;
+  --f2-color-stroke-focus-2: #ffffff;
+
+  /* Brand (Dark Mode — slightly lifted hover, lighter foreground for >= 4.5:1) */
+  --f2-color-brand-bg: #115ea3;
+  --f2-color-brand-bg-hover: #0f6cbd;
+  --f2-color-brand-bg-pressed: #0c3b5e;
+  --f2-color-brand-bg-selected: #0f548c;
+
+  --f2-color-brand-bg-2: #0e4775;
+  --f2-color-brand-bg-2-hover: #0c3b5e;
+  --f2-color-brand-bg-2-pressed: #061724;
+
+  --f2-color-compound-brand-bg: #479ef5;
+  --f2-color-compound-brand-bg-hover: #62abf5;
+  --f2-color-compound-brand-bg-pressed: #2886de;
+
+  --f2-color-brand-fg-1: #479ef5;
+  --f2-color-brand-fg-2: #62abf5;
+  --f2-color-brand-fg-2-hover: #96c6fa;
+  --f2-color-brand-fg-2-pressed: #cfe4fa;
+  --f2-color-brand-fg-link: #479ef5;
+  --f2-color-brand-fg-link-hover: #62abf5;
+  --f2-color-brand-fg-link-pressed: #2886de;
+  --f2-color-brand-fg-link-selected: #479ef5;
+
+  --f2-color-brand-stroke-1: #479ef5;
+  --f2-color-brand-stroke-2: #0e4775;
+  --f2-color-compound-brand-stroke: #479ef5;
+  --f2-color-compound-brand-stroke-hover: #62abf5;
+  --f2-color-compound-brand-stroke-pressed: #2886de;
+
+  /* Semantic Status Colors — Dark Mode (shifted saturation & luminance) */
+  --f2-color-status-success-bg-1: #052505;
+  --f2-color-status-success-bg-2: #094509;
+  --f2-color-status-success-bg-3: #107c10;
+  --f2-color-status-success-fg-1: #54b054;
+  --f2-color-status-success-fg-2: #9fd89f;
+  --f2-color-status-success-fg-3: #9fd89f;
+  --f2-color-status-success-border-1: #107c10;
+  --f2-color-status-success-border-2: #9fd89f;
+
+  --f2-color-status-warning-bg-1: #4a1e04;
+  --f2-color-status-warning-bg-2: #8a3707;
+  --f2-color-status-warning-bg-3: #f7630c;
+  --f2-color-status-warning-fg-1: #faa06b;
+  --f2-color-status-warning-fg-2: #fdcfb4;
+  --f2-color-status-warning-fg-3: #faa06b;
+  --f2-color-status-warning-border-1: #f7630c;
+  --f2-color-status-warning-border-2: #faa06b;
+
+  --f2-color-status-severe-bg-1: #411200;
+  --f2-color-status-severe-bg-2: #7a2101;
+  --f2-color-status-severe-bg-3: #da3b01;
+  --f2-color-status-severe-fg-1: #e9835e;
+  --f2-color-status-severe-fg-2: #f4bfab;
+  --f2-color-status-severe-fg-3: #e9835e;
+  --f2-color-status-severe-border-1: #da3b01;
+  --f2-color-status-severe-border-2: #e9835e;
+
+  --f2-color-status-danger-bg-1: #3b0509;
+  --f2-color-status-danger-bg-2: #6e0811;
+  --f2-color-status-danger-bg-3: #c50f1f;
+  --f2-color-status-danger-fg-1: #dc626d;
+  --f2-color-status-danger-fg-2: #eeacb2;
+  --f2-color-status-danger-fg-3: #eeacb2;
+  --f2-color-status-danger-border-1: #c50f1f;
+  --f2-color-status-danger-border-2: #dc626d;
+
+  /* Shared Accent Palette — Dark Mode (desaturated for eye comfort) */
+  --f2-color-shared-blue-bg: #0f2942;
+  --f2-color-shared-blue-fg: #62abf5;
+  --f2-color-shared-teal-bg: #052e30;
+  --f2-color-shared-teal-fg: #4cb4b8;
+  --f2-color-shared-forest-bg: #172e05;
+  --f2-color-shared-forest-fg: #85b44c;
+  --f2-color-shared-berry-bg: #3a1236;
+  --f2-color-shared-berry-fg: #da7ed0;
+  --f2-color-shared-purple-bg: #26143b;
+  --f2-color-shared-purple-fg: #a485cc;
+  --f2-color-shared-pumpkin-bg: #3d1805;
+  --f2-color-shared-pumpkin-fg: #e58e5e;
+  --f2-color-shared-marigold-bg: #463100;
+  --f2-color-shared-marigold-fg: #f2c661;
+  --f2-color-shared-burgundy-bg: #3a0d11;
+  --f2-color-shared-burgundy-fg: #d9777c;
+  --f2-color-shared-steel-bg: #03232c;
+  --f2-color-shared-steel-fg: #4fa1b3;
+  --f2-color-shared-anchor-bg: #202528;
+  --f2-color-shared-anchor-fg: #9aa3a8;
+
+  /* Elevation Shadows — Dark Mode (higher opacity for dark backgrounds) [官方明文 + 示例归纳] */
+  --f2-shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --f2-shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+  --f2-shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+  --f2-shadow-16: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.28);
+  --f2-shadow-28: 0 0 8px rgba(0, 0, 0, 0.24), 0 14px 28px rgba(0, 0, 0, 0.28);
+  --f2-shadow-64: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.28);
+
+  /* Materials — Dark Mode (Smoke stays unchanged translucent black) */
+  --f2-material-acrylic-bg: rgba(44, 44, 44, 0.85);
+  --f2-material-acrylic-border: rgba(255, 255, 255, 0.08);
+  --f2-material-mica-bg: #202020;
+  --f2-material-mica-alt-bg: #0a0a0a;
+  --f2-material-smoke-bg: rgba(0, 0, 0, 0.40);
+}
+
+/* ==========================================================================
+ * Accessible No-Motion Preference [官方明文]
+ * Respects WCAG / Fluent 2 "one for all, all for one" motion guidance.
+ * ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme="dark"],
+  .f2-theme-dark {
+    --f2-duration-ultra-fast: 0.01ms;
+    --f2-duration-faster: 0.01ms;
+    --f2-duration-fast: 0.01ms;
+    --f2-duration-normal: 0.01ms;
+    --f2-duration-gentle: 0.01ms;
+    --f2-duration-slow: 0.01ms;
+    --f2-duration-slower: 0.01ms;
+    --f2-duration-ultra-slow: 0.01ms;
+  }
+}

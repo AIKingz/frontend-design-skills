@@ -1,0 +1,609 @@
+/**
+ * Apple Human Interface Guidelines (HIG) · Production Web Design Tokens
+ * 命名空间：严格统一使用 --apple-* 前缀
+ * 依据说明：
+ *   - [官方明文] 12 个系统色与 6 级 System Gray 精确映射自 Apple HIG · Color (2025–2026)
+ *   - [官方明文] macOS / iOS 字阶与 Tracking 映射自 Apple HIG · Typography (2025–2026)
+ *   - [官方明文] Liquid Glass Regular/Clear 及 35% 压暗层映射自 Apple HIG · Materials (2025–2026)
+ *   - [Web 适配建议] 背景阶梯、模糊参数、连续圆角近似值与弹簧贝塞尔曲线为现代 Web CSS 落地映射
+ */
+
+/* ==========================================================================
+   1. Light Mode 默认主题（:root 与显式 [data-theme="light"]）
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     1.1 12 个系统语义色 [官方明文: HIG · Color · System colors (Default light)]
+     ------------------------------------------------------------------------ */
+  --apple-red: #ff383c;             /* rgb(255, 56, 60)  · SwiftUI Color.red */
+  --apple-orange: #ff8d28;          /* rgb(255, 141, 40) · SwiftUI Color.orange */
+  --apple-yellow: #ffcc00;          /* rgb(255, 204, 0)  · SwiftUI Color.yellow */
+  --apple-green: #34c759;           /* rgb(52, 199, 89)  · SwiftUI Color.green */
+  --apple-mint: #00c8b3;            /* rgb(0, 200, 179)  · SwiftUI Color.mint */
+  --apple-teal: #00c3d0;            /* rgb(0, 195, 208)  · SwiftUI Color.teal */
+  --apple-cyan: #00c0e8;            /* rgb(0, 192, 232)  · SwiftUI Color.cyan */
+  --apple-blue: #0088ff;            /* rgb(0, 136, 255)  · SwiftUI Color.blue (2025–2026 更新值) */
+  --apple-indigo: #6155f5;          /* rgb(97, 85, 245)  · SwiftUI Color.indigo */
+  --apple-purple: #cb30e0;          /* rgb(203, 48, 224) · SwiftUI Color.purple */
+  --apple-pink: #ff2d55;            /* rgb(255, 45, 85)  · SwiftUI Color.pink */
+  --apple-brown: #ac7f5e;           /* rgb(172, 127, 94) · SwiftUI Color.brown */
+
+  /* 品牌强调色与功能语义别名（默认取 systemBlue，可在应用层覆盖为单一品牌色） */
+  --apple-accent: var(--apple-blue);
+  --apple-accent-soft: color-mix(in srgb, var(--apple-accent) 14%, transparent);
+  --apple-accent-contrast: #ffffff;
+  --apple-link: var(--apple-blue);
+  --apple-destructive: var(--apple-red);
+  --apple-success: var(--apple-green);
+  --apple-warning: var(--apple-orange);
+
+  /* ------------------------------------------------------------------------
+     1.2 6 级 System Gray [官方明文: HIG · Color · iOS/iPadOS system gray]
+     ------------------------------------------------------------------------ */
+  --apple-gray: #8e8e93;            /* rgb(142, 142, 147) · systemGray */
+  --apple-gray-2: #aeaeb2;          /* rgb(174, 174, 178) · systemGray2 */
+  --apple-gray-3: #c7c7cc;          /* rgb(199, 199, 204) · systemGray3 */
+  --apple-gray-4: #d1d1d6;          /* rgb(209, 209, 214) · systemGray4 */
+  --apple-gray-5: #e5e5ea;          /* rgb(229, 229, 234) · systemGray5 */
+  --apple-gray-6: #f2f2f7;          /* rgb(242, 242, 247) · systemGray6 */
+
+  /* ------------------------------------------------------------------------
+     1.3 System & Grouped 背景三阶 [示例归纳 + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  /* System Background（常规内容页与文档视图） */
+  --apple-bg-primary: #ffffff;
+  --apple-bg-secondary: #f2f2f7;
+  --apple-bg-tertiary: #ffffff;
+
+  /* macOS 桌面窗口与侧栏中性底参考 [Web 适配建议] */
+  --apple-bg-window: #f5f5f7;
+  --apple-bg-under-page: #ececef;
+
+  /* Grouped Background（设置页与 Inset Grouped 分组列表） */
+  --apple-bg-grouped-primary: #f2f2f7;
+  --apple-bg-grouped-secondary: #ffffff;
+  --apple-bg-grouped-tertiary: #f2f2f7;
+
+  /* Elevated 浮层背景（Sheet / Popover / Modal） */
+  --apple-bg-elevated-primary: #ffffff;
+  --apple-bg-elevated-secondary: #f2f2f7;
+  --apple-bg-elevated-tertiary: #e5e5ea;
+
+  /* ------------------------------------------------------------------------
+     1.4 前景 Label 四级、Separator 与 Fill 四级 [示例归纳 + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  --apple-label-primary: rgba(0, 0, 0, 0.88);
+  --apple-label-secondary: rgba(60, 60, 67, 0.60);
+  --apple-label-tertiary: rgba(60, 60, 67, 0.30);
+  --apple-label-quaternary: rgba(60, 60, 67, 0.18); /* 禁用于 thin/ultraThin 材质 */
+  --apple-placeholder: rgba(60, 60, 67, 0.30);
+
+  --apple-separator: rgba(60, 60, 67, 0.18);
+  --apple-separator-opaque: #c6c6c8;
+
+  --apple-fill-primary: rgba(120, 120, 128, 0.20);
+  --apple-fill-secondary: rgba(120, 120, 128, 0.16);
+  --apple-fill-tertiary: rgba(118, 118, 128, 0.12);
+  --apple-fill-quaternary: rgba(116, 116, 128, 0.08);
+
+  /* 选中行与焦点环 [Web 适配建议] */
+  --apple-selection-bg: rgba(0, 136, 255, 0.12);
+  --apple-focus-ring: 0 0 0 3px rgba(0, 136, 255, 0.35);
+
+  /* ------------------------------------------------------------------------
+     1.5 Liquid Glass（仅控制层使用）[官方明文 + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  /* Regular 变体：含较多文本的侧栏、工具栏、Popover、Alert */
+  --apple-glass-regular-bg: rgba(255, 255, 255, 0.72);
+  --apple-glass-regular-bg-hover: rgba(255, 255, 255, 0.82);
+  --apple-glass-regular-border: rgba(255, 255, 255, 0.60);
+  --apple-glass-regular-outline: rgba(0, 0, 0, 0.06);
+  --apple-glass-regular-blur: saturate(180%) blur(20px);
+
+  /* Clear 变体：仅用于摄影/视频等富媒体内容之上 */
+  --apple-glass-clear-bg: rgba(255, 255, 255, 0.24);
+  --apple-glass-clear-border: rgba(255, 255, 255, 0.42);
+  --apple-glass-clear-blur: saturate(160%) blur(14px);
+  /* [官方明文] 明亮富媒体背景下为 Clear 变体提供的 35% 暗色压暗层 */
+  --apple-glass-clear-dimming: rgba(0, 0, 0, 0.35);
+
+  /* 滚动边缘柔化（Scroll Edge Effect）[官方明文 + Web 适配建议] */
+  --apple-scroll-edge-soft-bg: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.56) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --apple-scroll-edge-hard-bg: rgba(255, 255, 255, 0.86);
+
+  /* ------------------------------------------------------------------------
+     1.6 Standard Materials 厚度阶梯（内容层区分专用）[官方明文 + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  --apple-material-ultra-thin-bg: rgba(255, 255, 255, 0.42);
+  --apple-material-ultra-thin-blur: saturate(150%) blur(12px);
+  --apple-material-thin-bg: rgba(255, 255, 255, 0.58);
+  --apple-material-thin-blur: saturate(165%) blur(16px);
+  --apple-material-regular-bg: rgba(246, 246, 248, 0.78);
+  --apple-material-regular-blur: saturate(180%) blur(22px);
+  --apple-material-thick-bg: rgba(242, 242, 247, 0.90);
+  --apple-material-thick-blur: saturate(190%) blur(28px);
+
+  /* 投影克制阶梯（仅用于浮层、悬浮控件与聚焦窗口）[Web 适配建议] */
+  --apple-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --apple-shadow-float: 0 10px 30px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --apple-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+  --apple-scrim: rgba(0, 0, 0, 0.32);
+
+  /* ------------------------------------------------------------------------
+     1.7 字体家族与排印字阶 [官方明文: HIG · Typography + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  --apple-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --apple-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --apple-font-rounded: ui-rounded, "SF Pro Rounded", "PingFang SC", -apple-system, sans-serif;
+  --apple-font-serif: ui-serif, "New York", Georgia, "Songti SC", "STSong", serif;
+  --apple-font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* 推荐字重（官方建议避开 Ultralight 100 / Thin 200 / Light 300） */
+  --apple-weight-regular: 400;
+  --apple-weight-medium: 500;
+  --apple-weight-semibold: 600;
+  --apple-weight-bold: 700;
+  --apple-weight-heavy: 800;
+
+  /* macOS 内置字阶（单位 px 对应原生 pt）[官方明文] */
+  --apple-mac-large-title-size: 26px;
+  --apple-mac-large-title-lh: 32px;
+  --apple-mac-title1-size: 22px;
+  --apple-mac-title1-lh: 26px;
+  --apple-mac-title2-size: 17px;
+  --apple-mac-title2-lh: 22px;
+  --apple-mac-title3-size: 15px;
+  --apple-mac-title3-lh: 20px;
+  --apple-mac-headline-size: 13px;
+  --apple-mac-headline-lh: 16px;
+  --apple-mac-body-size: 13px;
+  --apple-mac-body-lh: 16px;
+  --apple-mac-callout-size: 12px;
+  --apple-mac-callout-lh: 15px;
+  --apple-mac-subheadline-size: 11px;
+  --apple-mac-subheadline-lh: 14px;
+  --apple-mac-footnote-size: 10px;
+  --apple-mac-footnote-lh: 13px;
+  --apple-mac-caption1-size: 10px;
+  --apple-mac-caption1-lh: 13px;
+  --apple-mac-caption2-size: 10px;
+  --apple-mac-caption2-lh: 13px;
+
+  /* iOS / iPadOS 默认字阶（Large Default，单位 px 对应原生 pt）[官方明文] */
+  --apple-ios-large-title-size: 34px;
+  --apple-ios-large-title-lh: 41px;
+  --apple-ios-title1-size: 28px;
+  --apple-ios-title1-lh: 34px;
+  --apple-ios-title2-size: 22px;
+  --apple-ios-title2-lh: 28px;
+  --apple-ios-title3-size: 20px;
+  --apple-ios-title3-lh: 25px;
+  --apple-ios-headline-size: 17px;
+  --apple-ios-headline-lh: 22px;
+  --apple-ios-body-size: 17px;
+  --apple-ios-body-lh: 22px;
+  --apple-ios-callout-size: 16px;
+  --apple-ios-callout-lh: 21px;
+  --apple-ios-subhead-size: 15px;
+  --apple-ios-subhead-lh: 20px;
+  --apple-ios-footnote-size: 13px;
+  --apple-ios-footnote-lh: 18px;
+  --apple-ios-caption1-size: 12px;
+  --apple-ios-caption1-lh: 16px;
+  --apple-ios-caption2-size: 11px;
+  --apple-ios-caption2-lh: 13px;
+
+  /* Web 桌面正文折中推荐变量 [Web 适配建议] */
+  --apple-web-body-size: 15px;
+  --apple-web-body-lh: 22px;
+
+  /* SF Pro 官方字距变量（Tracking 1/1000 em 换算为 em）[官方明文] */
+  --apple-tracking-10: 0.012em;     /* 10pt: +12/1000 em */
+  --apple-tracking-11: 0.006em;     /* 11pt: +6/1000 em  */
+  --apple-tracking-12: 0em;         /* 12pt: 0           */
+  --apple-tracking-13: -0.006em;    /* 13pt: -6/1000 em  */
+  --apple-tracking-15: -0.016em;    /* 15pt: -16/1000 em */
+  --apple-tracking-17: -0.026em;    /* 17pt: -26/1000 em */
+  --apple-tracking-20: -0.023em;    /* 20pt: -23/1000 em */
+  --apple-tracking-22: -0.012em;    /* 22pt: -12/1000 em */
+  --apple-tracking-26: 0.008em;     /* 26pt: +8/1000 em  */
+  --apple-tracking-28: 0.014em;     /* 28pt: +14/1000 em */
+  --apple-tracking-34: 0.012em;     /* 34pt: +12/1000 em */
+  --apple-tracking-cjk-heading: -0.02em; /* [Web 适配建议] 中文大标题微收紧 */
+  --apple-tracking-cjk-body: 0em;        /* [Web 适配建议] 中文正文不挤压 */
+
+  /* ------------------------------------------------------------------------
+     1.8 连续圆角、同心几何与布局安全区 [官方明文 + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  --apple-radius-xs: 6px;           /* macOS 紧凑控件、小徽标 */
+  --apple-radius-sm: 8px;           /* 输入框、列表选中行 */
+  --apple-radius-md: 12px;          /* iOS 控件、标准 GroupBox */
+  --apple-radius-lg: 16px;          /* Inset Grouped 卡片组、Popover */
+  --apple-radius-xl: 22px;          /* Sheet、Alert、大浮层 */
+  --apple-radius-pill: 9999px;      /* 胶囊按钮、搜索框、Floating Toolbar */
+
+  /* 同心圆角参考：内圆角 = max(外圆角 - 间距, 4px) [示例归纳 + Web 适配建议] */
+  --apple-concentric-pad: 6px;
+  --apple-radius-inner-of-md: calc(var(--apple-radius-md) - var(--apple-concentric-pad));
+  --apple-radius-inner-of-lg: calc(var(--apple-radius-lg) - var(--apple-concentric-pad));
+  --apple-radius-inner-of-xl: calc(var(--apple-radius-xl) - var(--apple-concentric-pad));
+
+  /* 布局节律与安全区 [官方明文 + Web 适配建议] */
+  --apple-safe-top: env(safe-area-inset-top, 0px);
+  --apple-safe-right: env(safe-area-inset-right, 0px);
+  --apple-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --apple-safe-left: env(safe-area-inset-left, 0px);
+  --apple-hit-target-min: 44px;     /* [官方明文] iOS/iPadOS/常规触控最小 44x44 pt */
+  --apple-split-divider-width: 1px; /* [官方明文] macOS thin divider 1pt */
+  --apple-sidebar-width: 248px;     /* [Web 适配建议] 典型侧栏宽 */
+  --apple-list-pane-width: 312px;   /* [Web 适配建议] 三栏中间列表宽 */
+  --apple-readable-max: 68ch;       /* [Web 适配建议] 对应 readableContentGuide */
+  --apple-space-group-inner: 12px;  /* [Web 适配建议] 组内节奏 */
+  --apple-space-group-gap: 24px;    /* [Web 适配建议] 组间留白 */
+  --apple-space-section-gap: 32px;  /* [Web 适配建议] 区块大留白 */
+
+  /* ------------------------------------------------------------------------
+     1.9 动效时间与物理曲线 [官方明文 + Web 适配建议]
+     ------------------------------------------------------------------------ */
+  --apple-duration-instant: 120ms;  /* 悬停、微态切换、减弱动画降级 */
+  --apple-duration-fast: 180ms;     /* 按钮按压、开关、分段控件 */
+  --apple-duration-normal: 280ms;   /* Popover、菜单展开、侧栏折叠 */
+  --apple-duration-sheet: 360ms;    /* Sheet、单栏推入、页面转场 */
+  --apple-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --apple-ease-spring: cubic-bezier(0.32, 0.72, 0, 1);    /* 近似无过冲阻尼弹簧 */
+  --apple-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* 克制轻回弹（仅瞬态微反馈） */
+}
+
+/* ==========================================================================
+   2. Dark Mode 深色主题
+   支持手动 [data-theme="dark"]，并自动跟随系统 prefers-color-scheme: dark
+   （当未显式指定 data-theme="light" 时生效）
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 12 个系统语义色 [官方明文: HIG · Color · System colors (Default dark)] */
+  --apple-red: #ff4245;             /* rgb(255, 66, 69)  */
+  --apple-orange: #ff9230;          /* rgb(255, 146, 48) */
+  --apple-yellow: #ffd600;          /* rgb(255, 214, 0)  */
+  --apple-green: #30d158;           /* rgb(48, 209, 88)  */
+  --apple-mint: #00dac3;            /* rgb(0, 218, 195)  */
+  --apple-teal: #00d2e0;            /* rgb(0, 210, 224)  */
+  --apple-cyan: #3cd3fe;            /* rgb(60, 211, 254) */
+  --apple-blue: #0091ff;            /* rgb(0, 145, 255)  */
+  --apple-indigo: #6d7cff;          /* rgb(109, 124, 255)*/
+  --apple-purple: #db34f2;          /* rgb(219, 52, 242) */
+  --apple-pink: #ff375f;            /* rgb(255, 55, 95)  */
+  --apple-brown: #b78a66;           /* rgb(183, 138, 102)*/
+
+  /* 语义别名在暗色节点上重新求值，确保 data-theme="dark" 挂在 body 或局部容器时同样生效（自定义品牌色请同步在暗色块覆写） */
+  --apple-accent: var(--apple-blue);
+  --apple-accent-soft: color-mix(in srgb, var(--apple-accent) 14%, transparent);
+  --apple-link: var(--apple-blue);
+  --apple-destructive: var(--apple-red);
+  --apple-success: var(--apple-green);
+  --apple-warning: var(--apple-orange);
+
+  /* 6 级 System Gray [官方明文: HIG · Color · System gray (Default dark)] */
+  --apple-gray: #8e8e93;            /* rgb(142, 142, 147) */
+  --apple-gray-2: #636366;          /* rgb(99, 99, 102)   */
+  --apple-gray-3: #48484a;          /* rgb(72, 72, 74)    */
+  --apple-gray-4: #3a3a3c;          /* rgb(58, 58, 60)    */
+  --apple-gray-5: #2c2c2e;          /* rgb(44, 44, 46)    */
+  --apple-gray-6: #1c1c1e;          /* rgb(28, 28, 30)    */
+
+  /* System & Grouped 背景（iOS Base 偏黑 / macOS 窗口深灰，层越靠上越浅）[官方明文 + Web 适配建议] */
+  --apple-bg-primary: #000000;
+  --apple-bg-secondary: #1c1c1e;
+  --apple-bg-tertiary: #2c2c2e;
+  --apple-bg-window: #1e1e1e;
+  --apple-bg-under-page: #141416;
+
+  --apple-bg-grouped-primary: #000000;
+  --apple-bg-grouped-secondary: #1c1c1e;
+  --apple-bg-grouped-tertiary: #2c2c2e;
+
+  /* Elevated 抬升面背景 [官方明文: Dark Mode Base vs Elevated] */
+  --apple-bg-elevated-primary: #1c1c1e;
+  --apple-bg-elevated-secondary: #2c2c2e;
+  --apple-bg-elevated-tertiary: #3a3a3c;
+
+  /* 前景 Label / Separator / Fill */
+  --apple-label-primary: rgba(255, 255, 255, 0.92);
+  --apple-label-secondary: rgba(235, 235, 245, 0.60);
+  --apple-label-tertiary: rgba(235, 235, 245, 0.30);
+  --apple-label-quaternary: rgba(235, 235, 245, 0.18);
+  --apple-placeholder: rgba(235, 235, 245, 0.30);
+
+  --apple-separator: rgba(84, 84, 88, 0.60);
+  --apple-separator-opaque: #38383a;
+
+  --apple-fill-primary: rgba(120, 120, 128, 0.36);
+  --apple-fill-secondary: rgba(120, 120, 128, 0.32);
+  --apple-fill-tertiary: rgba(118, 118, 128, 0.24);
+  --apple-fill-quaternary: rgba(118, 118, 128, 0.18);
+
+  --apple-selection-bg: rgba(0, 145, 255, 0.22);
+  --apple-focus-ring: 0 0 0 3px rgba(0, 145, 255, 0.45);
+
+  /* Liquid Glass（Dark Mode） */
+  --apple-glass-regular-bg: rgba(38, 38, 40, 0.72);
+  --apple-glass-regular-bg-hover: rgba(54, 54, 58, 0.80);
+  --apple-glass-regular-border: rgba(255, 255, 255, 0.14);
+  --apple-glass-regular-outline: rgba(255, 255, 255, 0.08);
+
+  --apple-glass-clear-bg: rgba(28, 28, 30, 0.30);
+  --apple-glass-clear-border: rgba(255, 255, 255, 0.20);
+  --apple-glass-clear-dimming: rgba(0, 0, 0, 0.35);
+
+  --apple-scroll-edge-soft-bg: linear-gradient(
+    to bottom,
+    rgba(28, 28, 30, 0.90) 0%,
+    rgba(28, 28, 30, 0.56) 55%,
+    rgba(28, 28, 30, 0) 100%
+  );
+  --apple-scroll-edge-hard-bg: rgba(28, 28, 30, 0.88);
+
+  /* Standard Materials（Dark Mode） */
+  --apple-material-ultra-thin-bg: rgba(36, 36, 38, 0.44);
+  --apple-material-thin-bg: rgba(36, 36, 38, 0.62);
+  --apple-material-regular-bg: rgba(38, 38, 40, 0.80);
+  --apple-material-thick-bg: rgba(32, 32, 34, 0.92);
+
+  --apple-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --apple-shadow-float: 0 12px 34px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --apple-shadow-modal: 0 28px 64px rgba(0, 0, 0, 0.62), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --apple-scrim: rgba(0, 0, 0, 0.54);
+}
+
+/* 自动跟随操作系统深色偏好（遵循 HIG：优先尊重系统级外观设置） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --apple-red: #ff4245;
+    --apple-orange: #ff9230;
+    --apple-yellow: #ffd600;
+    --apple-green: #30d158;
+    --apple-mint: #00dac3;
+    --apple-teal: #00d2e0;
+    --apple-cyan: #3cd3fe;
+    --apple-blue: #0091ff;
+    --apple-indigo: #6d7cff;
+    --apple-purple: #db34f2;
+    --apple-pink: #ff375f;
+    --apple-brown: #b78a66;
+
+    --apple-gray: #8e8e93;
+    --apple-gray-2: #636366;
+    --apple-gray-3: #48484a;
+    --apple-gray-4: #3a3a3c;
+    --apple-gray-5: #2c2c2e;
+    --apple-gray-6: #1c1c1e;
+
+    --apple-bg-primary: #000000;
+    --apple-bg-secondary: #1c1c1e;
+    --apple-bg-tertiary: #2c2c2e;
+    --apple-bg-window: #1e1e1e;
+    --apple-bg-under-page: #141416;
+
+    --apple-bg-grouped-primary: #000000;
+    --apple-bg-grouped-secondary: #1c1c1e;
+    --apple-bg-grouped-tertiary: #2c2c2e;
+
+    --apple-bg-elevated-primary: #1c1c1e;
+    --apple-bg-elevated-secondary: #2c2c2e;
+    --apple-bg-elevated-tertiary: #3a3a3c;
+
+    --apple-label-primary: rgba(255, 255, 255, 0.92);
+    --apple-label-secondary: rgba(235, 235, 245, 0.60);
+    --apple-label-tertiary: rgba(235, 235, 245, 0.30);
+    --apple-label-quaternary: rgba(235, 235, 245, 0.18);
+    --apple-placeholder: rgba(235, 235, 245, 0.30);
+
+    --apple-separator: rgba(84, 84, 88, 0.60);
+    --apple-separator-opaque: #38383a;
+
+    --apple-fill-primary: rgba(120, 120, 128, 0.36);
+    --apple-fill-secondary: rgba(120, 120, 128, 0.32);
+    --apple-fill-tertiary: rgba(118, 118, 128, 0.24);
+    --apple-fill-quaternary: rgba(118, 118, 128, 0.18);
+
+    --apple-selection-bg: rgba(0, 145, 255, 0.22);
+    --apple-focus-ring: 0 0 0 3px rgba(0, 145, 255, 0.45);
+
+    --apple-glass-regular-bg: rgba(38, 38, 40, 0.72);
+    --apple-glass-regular-bg-hover: rgba(54, 54, 58, 0.80);
+    --apple-glass-regular-border: rgba(255, 255, 255, 0.14);
+    --apple-glass-regular-outline: rgba(255, 255, 255, 0.08);
+
+    --apple-glass-clear-bg: rgba(28, 28, 30, 0.30);
+    --apple-glass-clear-border: rgba(255, 255, 255, 0.20);
+    --apple-glass-clear-dimming: rgba(0, 0, 0, 0.35);
+
+    --apple-scroll-edge-soft-bg: linear-gradient(
+      to bottom,
+      rgba(28, 28, 30, 0.90) 0%,
+      rgba(28, 28, 30, 0.56) 55%,
+      rgba(28, 28, 30, 0) 100%
+    );
+    --apple-scroll-edge-hard-bg: rgba(28, 28, 30, 0.88);
+
+    --apple-material-ultra-thin-bg: rgba(36, 36, 38, 0.44);
+    --apple-material-thin-bg: rgba(36, 36, 38, 0.62);
+    --apple-material-regular-bg: rgba(38, 38, 40, 0.80);
+    --apple-material-thick-bg: rgba(32, 32, 34, 0.92);
+
+    --apple-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --apple-shadow-float: 0 12px 34px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.30);
+    --apple-shadow-modal: 0 28px 64px rgba(0, 0, 0, 0.62), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    --apple-scrim: rgba(0, 0, 0, 0.54);
+  }
+}
+
+/* ==========================================================================
+   3. Increase Contrast 高对比度变体 [官方明文: HIG · Color · Increased contrast]
+   ========================================================================== */
+[data-contrast="high"],
+[data-theme="light"][data-contrast="high"] {
+  --apple-red: #e9152d;             /* rgb(233, 21, 45)  */
+  --apple-orange: #c55300;          /* rgb(197, 83, 0)   */
+  --apple-yellow: #a16a00;          /* rgb(161, 106, 0)  */
+  --apple-green: #008932;           /* rgb(0, 137, 50)   */
+  --apple-mint: #008575;            /* rgb(0, 133, 117)  */
+  --apple-teal: #008198;            /* rgb(0, 129, 152)  */
+  --apple-cyan: #007eae;            /* rgb(0, 126, 174)  */
+  --apple-blue: #1e6ef4;            /* rgb(30, 110, 244) */
+  --apple-indigo: #564ade;          /* rgb(86, 74, 222)  */
+  --apple-purple: #b02fc2;          /* rgb(176, 47, 194) */
+  --apple-pink: #e7124d;            /* rgb(231, 18, 77)  */
+  --apple-brown: #956d51;           /* rgb(149, 109, 81) */
+
+  --apple-gray: #6c6c70;            /* rgb(108, 108, 112) */
+  --apple-gray-2: #8e8e93;          /* rgb(142, 142, 147) */
+  --apple-gray-3: #aeaeb2;          /* rgb(174, 174, 178) */
+  --apple-gray-4: #bcbcc0;          /* rgb(188, 188, 192) */
+  --apple-gray-5: #d8d8dc;          /* rgb(216, 216, 220) */
+  --apple-gray-6: #ebebf0;          /* rgb(235, 235, 240) */
+
+  --apple-label-primary: #000000;
+  --apple-label-secondary: rgba(0, 0, 0, 0.78);
+  --apple-separator: rgba(0, 0, 0, 0.38);
+  --apple-accent: var(--apple-blue);
+  --apple-accent-soft: color-mix(in srgb, var(--apple-accent) 14%, transparent);
+  --apple-link: var(--apple-blue);
+  --apple-destructive: var(--apple-red);
+  --apple-success: var(--apple-green);
+  --apple-warning: var(--apple-orange);
+  --apple-glass-regular-bg: rgba(255, 255, 255, 0.94);
+  --apple-glass-regular-border: rgba(0, 0, 0, 0.30);
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --apple-red: #ff6165;             /* rgb(255, 97, 101)  */
+  --apple-orange: #ffa056;          /* rgb(255, 160, 86)  */
+  --apple-yellow: #fedf43;          /* rgb(254, 223, 67)  */
+  --apple-green: #4ad968;           /* rgb(74, 217, 104)  */
+  --apple-mint: #54dfcb;            /* rgb(84, 223, 203)  */
+  --apple-teal: #3bddec;            /* rgb(59, 221, 236)  */
+  --apple-cyan: #6dd9ff;            /* rgb(109, 217, 255) */
+  --apple-blue: #5cb8ff;            /* rgb(92, 184, 255)  */
+  --apple-indigo: #a7aaff;          /* rgb(167, 170, 255) */
+  --apple-purple: #ea8dff;          /* rgb(234, 141, 255) */
+  --apple-pink: #ff8ac4;            /* rgb(255, 138, 196) */
+  --apple-brown: #dba679;           /* rgb(219, 166, 121) */
+
+  --apple-gray: #aeaeb2;            /* rgb(174, 174, 178) */
+  --apple-gray-2: #7c7c80;          /* rgb(124, 124, 128) */
+  --apple-gray-3: #545456;          /* rgb(84, 84, 86)    */
+  --apple-gray-4: #444446;          /* rgb(68, 68, 70)    */
+  --apple-gray-5: #363638;          /* rgb(54, 54, 56)    */
+  --apple-gray-6: #242426;          /* rgb(36, 36, 38)    */
+
+  --apple-label-primary: #ffffff;
+  --apple-label-secondary: rgba(255, 255, 255, 0.84);
+  --apple-separator: rgba(255, 255, 255, 0.40);
+  --apple-accent: var(--apple-blue);
+  --apple-accent-soft: color-mix(in srgb, var(--apple-accent) 14%, transparent);
+  --apple-link: var(--apple-blue);
+  --apple-destructive: var(--apple-red);
+  --apple-success: var(--apple-green);
+  --apple-warning: var(--apple-orange);
+  --apple-glass-regular-bg: rgba(28, 28, 30, 0.94);
+  --apple-glass-regular-border: rgba(255, 255, 255, 0.36);
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) {
+    --apple-red: #e9152d;
+    --apple-orange: #c55300;
+    --apple-yellow: #a16a00;
+    --apple-green: #008932;
+    --apple-mint: #008575;
+    --apple-teal: #008198;
+    --apple-cyan: #007eae;
+    --apple-blue: #1e6ef4;
+    --apple-indigo: #564ade;
+    --apple-purple: #b02fc2;
+    --apple-pink: #e7124d;
+    --apple-brown: #956d51;
+    --apple-gray: #6c6c70;
+    --apple-gray-2: #8e8e93;
+    --apple-gray-3: #aeaeb2;
+    --apple-gray-4: #bcbcc0;
+    --apple-gray-5: #d8d8dc;
+    --apple-gray-6: #ebebf0;
+    --apple-label-primary: #000000;
+    --apple-label-secondary: rgba(0, 0, 0, 0.78);
+    --apple-separator: rgba(0, 0, 0, 0.38);
+    --apple-glass-regular-bg: rgba(255, 255, 255, 0.94);
+    --apple-glass-regular-border: rgba(0, 0, 0, 0.30);
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --apple-red: #ff6165;
+    --apple-orange: #ffa056;
+    --apple-yellow: #fedf43;
+    --apple-green: #4ad968;
+    --apple-mint: #54dfcb;
+    --apple-teal: #3bddec;
+    --apple-cyan: #6dd9ff;
+    --apple-blue: #5cb8ff;
+    --apple-indigo: #a7aaff;
+    --apple-purple: #ea8dff;
+    --apple-pink: #ff8ac4;
+    --apple-brown: #dba679;
+    --apple-gray: #aeaeb2;
+    --apple-gray-2: #7c7c80;
+    --apple-gray-3: #545456;
+    --apple-gray-4: #444446;
+    --apple-gray-5: #363638;
+    --apple-gray-6: #242426;
+    --apple-label-primary: #ffffff;
+    --apple-label-secondary: rgba(255, 255, 255, 0.84);
+    --apple-separator: rgba(255, 255, 255, 0.40);
+    --apple-glass-regular-bg: rgba(28, 28, 30, 0.94);
+    --apple-glass-regular-border: rgba(255, 255, 255, 0.36);
+  }
+}
+
+/* ==========================================================================
+   4. 无障碍退化：Reduce Transparency 与 Reduce Motion [官方明文]
+   ========================================================================== */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --apple-glass-regular-bg: var(--apple-bg-elevated-primary);
+    --apple-glass-regular-blur: none;
+    --apple-glass-clear-bg: rgba(28, 28, 30, 0.92);
+    --apple-glass-clear-blur: none;
+    --apple-material-ultra-thin-bg: var(--apple-bg-secondary);
+    --apple-material-thin-bg: var(--apple-bg-secondary);
+    --apple-material-regular-bg: var(--apple-bg-secondary);
+    --apple-material-thick-bg: var(--apple-bg-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --apple-duration-instant: 1ms;
+    --apple-duration-fast: 1ms;
+    --apple-duration-normal: 120ms;
+    --apple-duration-sheet: 120ms;
+    --apple-ease-spring: linear;
+    --apple-ease-bounce: linear;
+  }
+}

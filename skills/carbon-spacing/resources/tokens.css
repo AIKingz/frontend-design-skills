@@ -1,0 +1,665 @@
+/* ==========================================================================
+ * IBM Carbon Design System (v11) — Production CSS Design Tokens
+ * Namespace: --cds-* (strictly scoped to Carbon Design System)
+ * Themes: White (:root / white), Gray 10 (g10), Gray 90 (g90), Gray 100 (g100 / dark)
+ * Source: carbondesignsystem.com (@carbon/themes, @carbon/type, @carbon/layout, @carbon/motion)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. Global Non-Theme Tokens (Typography, Geometry, Spacing, Grid, Motion, DataViz)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Typography — Font Families [官方明文 + Web 适配建议] */
+  --cds-font-sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --cds-font-serif: "IBM Plex Serif", "Noto Serif SC", Georgia, Times, serif;
+  --cds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Typography — Weights [官方明文: Digital UI recommends 300 / 400 / 600] */
+  --cds-font-weight-light: 300;
+  --cds-font-weight-regular: 400;
+  --cds-font-weight-semibold: 600;
+
+  /* Typography — 17-Step Mathematical Type Scale (y0 = 12px) [官方明文]
+   * Equation: X_n = X_{n-1} + (floor((n - 2) / 4) + 1) * 2 */
+  --cds-type-scale-01: 0.75rem;   /* 12px */
+  --cds-type-scale-02: 0.875rem;  /* 14px */
+  --cds-type-scale-03: 1rem;      /* 16px */
+  --cds-type-scale-04: 1.125rem;  /* 18px */
+  --cds-type-scale-05: 1.25rem;   /* 20px */
+  --cds-type-scale-06: 1.5rem;    /* 24px */
+  --cds-type-scale-07: 1.75rem;   /* 28px */
+  --cds-type-scale-08: 2rem;      /* 32px */
+  --cds-type-scale-09: 2.25rem;   /* 36px */
+  --cds-type-scale-10: 2.625rem;  /* 42px */
+  --cds-type-scale-11: 3rem;      /* 48px */
+  --cds-type-scale-12: 3.375rem;  /* 54px */
+  --cds-type-scale-13: 3.75rem;   /* 60px */
+  --cds-type-scale-14: 4.25rem;   /* 68px */
+  --cds-type-scale-15: 4.75rem;   /* 76px */
+  --cds-type-scale-16: 5.25rem;   /* 84px */
+  --cds-type-scale-17: 5.75rem;   /* 92px */
+
+  /* Typography — Core Productive (-01) & Expressive (-02) Line Heights & Tracking [官方明文] */
+  --cds-body-compact-01-size: 0.875rem;       /* 14px */
+  --cds-body-compact-01-line-height: 1.125rem; /* 18px */
+  --cds-body-compact-01-tracking: 0.16px;
+
+  --cds-body-01-size: 0.875rem;               /* 14px */
+  --cds-body-01-line-height: 1.25rem;         /* 20px */
+  --cds-body-01-tracking: 0.16px;
+
+  --cds-body-compact-02-size: 1rem;           /* 16px */
+  --cds-body-compact-02-line-height: 1.375rem; /* 22px */
+  --cds-body-compact-02-tracking: 0px;
+
+  --cds-body-02-size: 1rem;                   /* 16px */
+  --cds-body-02-line-height: 1.5rem;          /* 24px */
+  --cds-body-02-tracking: 0px;
+
+  --cds-label-01-size: 0.75rem;               /* 12px */
+  --cds-label-01-line-height: 1rem;           /* 16px */
+  --cds-label-01-tracking: 0.32px;
+
+  --cds-helper-text-01-size: 0.75rem;         /* 12px */
+  --cds-helper-text-01-line-height: 1rem;     /* 16px */
+  --cds-helper-text-01-tracking: 0.32px;
+
+  --cds-code-01-size: 0.75rem;                /* 12px */
+  --cds-code-01-line-height: 1rem;            /* 16px */
+  --cds-code-01-tracking: 0.32px;
+
+  --cds-code-02-size: 0.875rem;               /* 14px */
+  --cds-code-02-line-height: 1.25rem;         /* 20px */
+  --cds-code-02-tracking: 0.32px;
+
+  --cds-heading-01-size: 0.875rem;            /* 14px */
+  --cds-heading-01-line-height: 1.25rem;      /* 20px */
+  --cds-heading-02-size: 1rem;                /* 16px */
+  --cds-heading-02-line-height: 1.5rem;       /* 24px */
+  --cds-heading-03-size: 1.25rem;             /* 20px */
+  --cds-heading-03-line-height: 1.75rem;      /* 28px */
+  --cds-heading-04-size: 1.75rem;             /* 28px */
+  --cds-heading-04-line-height: 2.25rem;      /* 36px */
+  --cds-heading-05-size: 2rem;                /* 32px */
+  --cds-heading-05-line-height: 2.5rem;       /* 40px */
+
+  /* Geometry — Strict 0px Sharp Engineering Corners [官方明文 + 示例归纳] */
+  --cds-radius: 0px;
+  --cds-radius-pill: 9999px; /* Restricted strictly to Tag and Toggle controls */
+  --cds-border-width-subtle: 1px;
+  --cds-border-width-focus: 2px;
+  --cds-border-width-accent: 3px;
+
+  /* Spacing Scale — 13-Step Non-Responsive Scale (Mini-unit = 8px) [官方明文] */
+  --cds-mini-unit: 0.5rem;     /* 8px */
+  --cds-spacing-01: 0.125rem;  /* 2px */
+  --cds-spacing-02: 0.25rem;   /* 4px */
+  --cds-spacing-03: 0.5rem;    /* 8px  (1x mini-unit) */
+  --cds-spacing-04: 0.75rem;   /* 12px */
+  --cds-spacing-05: 1rem;      /* 16px (2x mini-unit, standard grid padding) */
+  --cds-spacing-06: 1.5rem;    /* 24px (3x mini-unit) */
+  --cds-spacing-07: 2rem;      /* 32px (4x mini-unit, Wide gutter) */
+  --cds-spacing-08: 2.5rem;    /* 40px (5x mini-unit) */
+  --cds-spacing-09: 3rem;      /* 48px (6x mini-unit, UI Shell header) */
+  --cds-spacing-10: 4rem;      /* 64px (8x mini-unit) */
+  --cds-spacing-11: 5rem;      /* 80px (10x mini-unit) */
+  --cds-spacing-12: 6rem;      /* 96px (12x mini-unit) */
+  --cds-spacing-13: 10rem;     /* 160px (20x mini-unit) */
+
+  /* 2x Grid & Layout Structural Dimensions [官方明文] */
+  --cds-breakpoint-sm: 20rem;   /* 320px, 4 cols */
+  --cds-breakpoint-md: 42rem;   /* 672px, 8 cols */
+  --cds-breakpoint-lg: 66rem;   /* 1056px, 16 cols */
+  --cds-breakpoint-xlg: 82rem;  /* 1312px, 16 cols */
+  --cds-breakpoint-max: 99rem;  /* 1584px, 16 cols */
+  --cds-grid-padding: 1rem;     /* 16px fixed across all breakpoints */
+  --cds-grid-margin-sm: 0px;
+  --cds-grid-margin-md: 1rem;   /* 16px */
+  --cds-grid-margin-max: 1.5rem;/* 24px */
+  --cds-gutter-wide: 2rem;      /* 32px */
+  --cds-gutter-narrow: 1rem;    /* 16px */
+  --cds-gutter-condensed: 1px;  /* 1px + mandatory 1px $border-subtle */
+
+  /* Component Canonical Heights & Shell Dimensions [官方明文] */
+  --cds-shell-header-height: 3rem;     /* 48px */
+  --cds-shell-sidenav-width: 16rem;    /* 256px */
+  --cds-shell-right-panel-width: 16rem;/* 256px */
+  --cds-control-height-xs: 1.5rem;     /* 24px */
+  --cds-control-height-sm: 2rem;       /* 32px */
+  --cds-control-height-md: 2.5rem;     /* 40px */
+  --cds-control-height-lg: 3rem;       /* 48px */
+  --cds-control-height-xl: 4rem;       /* 64px */
+  --cds-control-height-2xl: 5rem;      /* 80px */
+
+  /* Motion — 6 Official Easing Curves [官方明文] */
+  --cds-ease-productive-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --cds-ease-productive-entrance: cubic-bezier(0, 0, 0.38, 0.9);
+  --cds-ease-productive-exit: cubic-bezier(0.2, 0, 1, 0.9);
+  --cds-ease-expressive-standard: cubic-bezier(0.4, 0.14, 0.3, 1);
+  --cds-ease-expressive-entrance: cubic-bezier(0, 0, 0.3, 1);
+  --cds-ease-expressive-exit: cubic-bezier(0.4, 0.14, 1, 1);
+
+  /* Motion — 6 Official Duration Tokens [官方明文] */
+  --cds-duration-fast-01: 70ms;      /* Button, toggle micro-interactions */
+  --cds-duration-fast-02: 110ms;     /* Fade micro-interactions */
+  --cds-duration-moderate-01: 150ms; /* Small expansion, short distance */
+  --cds-duration-moderate-02: 240ms; /* Standard expansion, toast */
+  --cds-duration-slow-01: 400ms;     /* Large expansion, important system notifications */
+  --cds-duration-slow-02: 700ms;     /* Background dimming */
+
+  /* High-Contrast UI Shell Header Tokens (Inline Gray 100 Moment) [官方明文 + 示例归纳] */
+  --cds-shell-background: #161616;
+  --cds-shell-border: #393939;
+  --cds-shell-hover: #2c2c2c;
+  --cds-shell-active: #393939;
+  --cds-shell-text-primary: #f4f4f4;
+  --cds-shell-text-secondary: #c6c6c6;
+
+  /* Data Visualization — 14-Color Categorical Sequence (Apply Strictly in Order) [官方明文] */
+  --cds-dataviz-categorical-01: #6929c4; /* Purple 70 */
+  --cds-dataviz-categorical-02: #1192e8; /* Cyan 50 */
+  --cds-dataviz-categorical-03: #005d5d; /* Teal 70 */
+  --cds-dataviz-categorical-04: #9f1853; /* Magenta 70 */
+  --cds-dataviz-categorical-05: #fa4d56; /* Red 50 */
+  --cds-dataviz-categorical-06: #570408; /* Red 90 */
+  --cds-dataviz-categorical-07: #198038; /* Green 60 */
+  --cds-dataviz-categorical-08: #002d9c; /* Blue 80 */
+  --cds-dataviz-categorical-09: #ee538b; /* Magenta 50 */
+  --cds-dataviz-categorical-10: #b28600; /* Yellow 50 */
+  --cds-dataviz-categorical-11: #009d9a; /* Teal 50 */
+  --cds-dataviz-categorical-12: #012749; /* Cyan 90 */
+  --cds-dataviz-categorical-13: #8a3800; /* Orange 70 */
+  --cds-dataviz-categorical-14: #a56eff; /* Purple 50 */
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Theme 1: White (Default Light Theme) [官方明文]
+ * Layering: #ffffff -> #f4f4f4 -> #ffffff -> #f4f4f4 (Alternating, no midtones)
+ * -------------------------------------------------------------------------- */
+:root,
+[data-carbon-theme="white"] {
+  color-scheme: light;
+
+  /* Background & Layers */
+  --cds-background: #ffffff;
+  --cds-background-hover: rgba(141, 141, 141, 0.12);
+  --cds-background-active: rgba(141, 141, 141, 0.5);
+  --cds-background-selected: rgba(141, 141, 141, 0.2);
+  --cds-background-selected-hover: rgba(141, 141, 141, 0.32);
+  --cds-background-inverse: #393939;
+  --cds-background-inverse-hover: #474747;
+  --cds-background-brand: #0f62fe;
+
+  --cds-layer-01: #f4f4f4;
+  --cds-layer-02: #ffffff;
+  --cds-layer-03: #f4f4f4;
+  --cds-layer-hover-01: #e8e8e8;
+  --cds-layer-hover-02: #e8e8e8;
+  --cds-layer-hover-03: #e8e8e8;
+  --cds-layer-selected-01: #e0e0e0;
+  --cds-layer-selected-02: #e0e0e0;
+  --cds-layer-selected-03: #e0e0e0;
+  --cds-layer-selected-hover-01: #d1d1d1;
+  --cds-layer-selected-hover-02: #d1d1d1;
+  --cds-layer-selected-hover-03: #d1d1d1;
+  --cds-layer-active-01: #c6c6c6;
+  --cds-layer-active-02: #c6c6c6;
+  --cds-layer-active-03: #c6c6c6;
+  --cds-layer-accent-01: #e0e0e0;
+  --cds-layer-accent-02: #e0e0e0;
+  --cds-layer-accent-03: #e0e0e0;
+  --cds-layer-disabled: #f4f4f4;
+
+  /* Fields (Inputs / Dropdowns) */
+  --cds-field-01: #f4f4f4;
+  --cds-field-02: #ffffff;
+  --cds-field-03: #f4f4f4;
+  --cds-field-hover-01: #e8e8e8;
+  --cds-field-hover-02: #e8e8e8;
+  --cds-field-hover-03: #e8e8e8;
+
+  /* Borders */
+  --cds-border-subtle-00: #e0e0e0;
+  --cds-border-subtle-01: #c6c6c6;
+  --cds-border-subtle-02: #e0e0e0;
+  --cds-border-subtle-03: #c6c6c6;
+  --cds-border-strong-01: #8d8d8d;
+  --cds-border-strong-02: #8d8d8d;
+  --cds-border-strong-03: #8d8d8d;
+  --cds-border-interactive: #0f62fe;
+  --cds-border-inverse: #161616;
+  --cds-border-disabled: #c6c6c6;
+
+  /* Text & Icons */
+  --cds-text-primary: #161616;
+  --cds-text-secondary: #525252;
+  --cds-text-helper: #6f6f6f;
+  --cds-text-placeholder: rgba(22, 22, 22, 0.4);
+  --cds-text-disabled: rgba(22, 22, 22, 0.25);
+  --cds-text-inverse: #ffffff;
+  --cds-text-on-color: #ffffff;
+  --cds-text-on-color-disabled: #8d8d8d;
+  --cds-text-error: #da1e28;
+
+  --cds-icon-primary: #161616;
+  --cds-icon-secondary: #525252;
+  --cds-icon-disabled: rgba(22, 22, 22, 0.25);
+  --cds-icon-inverse: #ffffff;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-interactive: #0f62fe;
+
+  /* Links */
+  --cds-link-primary: #0f62fe;
+  --cds-link-primary-hover: #0043ce;
+  --cds-link-secondary: #0043ce;
+  --cds-link-inverse: #78a9ff;
+  --cds-link-visited: #8a3ffc;
+
+  /* Interactive & Buttons */
+  --cds-interactive: #0f62fe;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0353e9;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #393939;
+  --cds-button-secondary-hover: #474747;
+  --cds-button-secondary-active: #6f6f6f;
+  --cds-button-tertiary: #0f62fe;
+  --cds-button-tertiary-hover: #0353e9;
+  --cds-button-tertiary-active: #002d9c;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #ba1b23;
+  --cds-button-danger-active: #750e13;
+  --cds-button-danger-secondary: #da1e28;
+  --cds-button-disabled: #c6c6c6;
+  --cds-button-separator: #e0e0e0;
+
+  /* Focus, Overlay & Highlight */
+  --cds-focus: #0f62fe;
+  --cds-focus-inset: #ffffff;
+  --cds-focus-inverse: #ffffff;
+  --cds-overlay: rgba(22, 22, 22, 0.5);
+  --cds-highlight: #d0e2ff;
+
+  /* Support, Notification & Skeleton */
+  --cds-support-error: #da1e28;
+  --cds-support-warning: #f1c21b;
+  --cds-support-success: #24a148;
+  --cds-support-info: #0043ce;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+
+  --cds-notification-background-error: #fff1f1;
+  --cds-notification-background-warning: #fcf4d6;
+  --cds-notification-background-success: #defbe6;
+  --cds-notification-background-info: #edf5ff;
+
+  --cds-skeleton-background: #e5e5e5;
+  --cds-skeleton-element: #c6c6c6;
+  --cds-shadow-floating: 0 2px 6px rgba(0, 0, 0, 0.2); /* Strictly for floating menus/popovers only */
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Theme 2: Gray 10 (Light Gray Canvas Theme) [官方明文]
+ * Layering: #f4f4f4 -> #ffffff -> #f4f4f4 -> #ffffff (Alternating, no midtones)
+ * -------------------------------------------------------------------------- */
+[data-carbon-theme="g10"] {
+  color-scheme: light;
+
+  --cds-background: #f4f4f4;
+  --cds-background-hover: rgba(141, 141, 141, 0.12);
+  --cds-background-active: rgba(141, 141, 141, 0.5);
+  --cds-background-selected: rgba(141, 141, 141, 0.2);
+  --cds-background-selected-hover: rgba(141, 141, 141, 0.32);
+  --cds-background-inverse: #393939;
+  --cds-background-inverse-hover: #474747;
+  --cds-background-brand: #0f62fe;
+
+  --cds-layer-01: #ffffff;
+  --cds-layer-02: #f4f4f4;
+  --cds-layer-03: #ffffff;
+  --cds-layer-hover-01: #e8e8e8;
+  --cds-layer-hover-02: #e8e8e8;
+  --cds-layer-hover-03: #e8e8e8;
+  --cds-layer-selected-01: #e0e0e0;
+  --cds-layer-selected-02: #e0e0e0;
+  --cds-layer-selected-03: #e0e0e0;
+  --cds-layer-selected-hover-01: #d1d1d1;
+  --cds-layer-selected-hover-02: #d1d1d1;
+  --cds-layer-selected-hover-03: #d1d1d1;
+  --cds-layer-active-01: #c6c6c6;
+  --cds-layer-active-02: #c6c6c6;
+  --cds-layer-active-03: #c6c6c6;
+  --cds-layer-accent-01: #e0e0e0;
+  --cds-layer-accent-02: #e0e0e0;
+  --cds-layer-accent-03: #e0e0e0;
+  --cds-layer-disabled: #f4f4f4;
+
+  --cds-field-01: #ffffff;
+  --cds-field-02: #f4f4f4;
+  --cds-field-03: #ffffff;
+  --cds-field-hover-01: #e8e8e8;
+  --cds-field-hover-02: #e8e8e8;
+  --cds-field-hover-03: #e8e8e8;
+
+  --cds-border-subtle-00: #e0e0e0;
+  --cds-border-subtle-01: #e0e0e0;
+  --cds-border-subtle-02: #c6c6c6;
+  --cds-border-subtle-03: #e0e0e0;
+  --cds-border-strong-01: #8d8d8d;
+  --cds-border-strong-02: #8d8d8d;
+  --cds-border-strong-03: #8d8d8d;
+  --cds-border-interactive: #0f62fe;
+  --cds-border-inverse: #161616;
+  --cds-border-disabled: #c6c6c6;
+
+  --cds-text-primary: #161616;
+  --cds-text-secondary: #525252;
+  --cds-text-helper: #6f6f6f;
+  --cds-text-placeholder: rgba(22, 22, 22, 0.4);
+  --cds-text-disabled: rgba(22, 22, 22, 0.25);
+  --cds-text-inverse: #ffffff;
+  --cds-text-on-color: #ffffff;
+  --cds-text-on-color-disabled: #8d8d8d;
+  --cds-text-error: #da1e28;
+
+  --cds-icon-primary: #161616;
+  --cds-icon-secondary: #525252;
+  --cds-icon-disabled: rgba(22, 22, 22, 0.25);
+  --cds-icon-inverse: #ffffff;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-interactive: #0f62fe;
+
+  --cds-link-primary: #0f62fe;
+  --cds-link-primary-hover: #0043ce;
+  --cds-link-secondary: #0043ce;
+  --cds-link-inverse: #78a9ff;
+  --cds-link-visited: #8a3ffc;
+
+  --cds-interactive: #0f62fe;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0353e9;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #393939;
+  --cds-button-secondary-hover: #474747;
+  --cds-button-secondary-active: #6f6f6f;
+  --cds-button-tertiary: #0f62fe;
+  --cds-button-tertiary-hover: #0353e9;
+  --cds-button-tertiary-active: #002d9c;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #ba1b23;
+  --cds-button-danger-active: #750e13;
+  --cds-button-danger-secondary: #da1e28;
+  --cds-button-disabled: #c6c6c6;
+  --cds-button-separator: #e0e0e0;
+
+  --cds-focus: #0f62fe;
+  --cds-focus-inset: #ffffff;
+  --cds-focus-inverse: #ffffff;
+  --cds-overlay: rgba(22, 22, 22, 0.5);
+  --cds-highlight: #d0e2ff;
+
+  --cds-support-error: #da1e28;
+  --cds-support-warning: #f1c21b;
+  --cds-support-success: #24a148;
+  --cds-support-info: #0043ce;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+
+  --cds-notification-background-error: #fff1f1;
+  --cds-notification-background-warning: #fcf4d6;
+  --cds-notification-background-success: #defbe6;
+  --cds-notification-background-info: #edf5ff;
+
+  --cds-skeleton-background: #e5e5e5;
+  --cds-skeleton-element: #c6c6c6;
+  --cds-shadow-floating: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Theme 3: Gray 90 (Soft Dark Theme) [官方明文]
+ * Layering: #262626 -> #393939 -> #525252 -> #6f6f6f (+1 step lighter per layer)
+ * -------------------------------------------------------------------------- */
+[data-carbon-theme="g90"] {
+  color-scheme: dark;
+
+  --cds-background: #262626;
+  --cds-background-hover: rgba(141, 141, 141, 0.16);
+  --cds-background-active: rgba(141, 141, 141, 0.4);
+  --cds-background-selected: rgba(141, 141, 141, 0.24);
+  --cds-background-selected-hover: rgba(141, 141, 141, 0.32);
+  --cds-background-inverse: #f4f4f4;
+  --cds-background-inverse-hover: #e5e5e5;
+  --cds-background-brand: #0f62fe;
+
+  --cds-layer-01: #393939;
+  --cds-layer-02: #525252;
+  --cds-layer-03: #6f6f6f;
+  --cds-layer-hover-01: #474747;
+  --cds-layer-hover-02: #5e5e5e;
+  --cds-layer-hover-03: #606060;
+  --cds-layer-selected-01: #525252;
+  --cds-layer-selected-02: #6f6f6f;
+  --cds-layer-selected-03: #525252;
+  --cds-layer-selected-hover-01: #5e5e5e;
+  --cds-layer-selected-hover-02: #606060;
+  --cds-layer-selected-hover-03: #5e5e5e;
+  --cds-layer-active-01: #6f6f6f;
+  --cds-layer-active-02: #8d8d8d;
+  --cds-layer-active-03: #393939;
+  --cds-layer-accent-01: #525252;
+  --cds-layer-accent-02: #6f6f6f;
+  --cds-layer-accent-03: #525252;
+  --cds-layer-disabled: #393939;
+
+  --cds-field-01: #393939;
+  --cds-field-02: #525252;
+  --cds-field-03: #6f6f6f;
+  --cds-field-hover-01: #474747;
+  --cds-field-hover-02: #5e5e5e;
+  --cds-field-hover-03: #606060;
+
+  --cds-border-subtle-00: #393939;
+  --cds-border-subtle-01: #525252;
+  --cds-border-subtle-02: #6f6f6f;
+  --cds-border-subtle-03: #8d8d8d;
+  --cds-border-strong-01: #6f6f6f;
+  --cds-border-strong-02: #8d8d8d;
+  --cds-border-strong-03: #a8a8a8;
+  --cds-border-interactive: #4589ff;
+  --cds-border-inverse: #f4f4f4;
+  --cds-border-disabled: rgba(141, 141, 141, 0.5);
+
+  --cds-text-primary: #f4f4f4;
+  --cds-text-secondary: #c6c6c6;
+  --cds-text-helper: #a8a8a8;
+  --cds-text-placeholder: rgba(244, 244, 244, 0.4);
+  --cds-text-disabled: rgba(244, 244, 244, 0.25);
+  --cds-text-inverse: #161616;
+  --cds-text-on-color: #ffffff;
+  --cds-text-on-color-disabled: rgba(255, 255, 255, 0.25);
+  --cds-text-error: #ff8389;
+
+  --cds-icon-primary: #f4f4f4;
+  --cds-icon-secondary: #c6c6c6;
+  --cds-icon-disabled: rgba(244, 244, 244, 0.25);
+  --cds-icon-inverse: #161616;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-interactive: #ffffff;
+
+  --cds-link-primary: #78a9ff;
+  --cds-link-primary-hover: #a6c8ff;
+  --cds-link-secondary: #a6c8ff;
+  --cds-link-inverse: #0f62fe;
+  --cds-link-visited: #be95ff;
+
+  --cds-interactive: #0f62fe;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0353e9;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #6f6f6f;
+  --cds-button-secondary-hover: #606060;
+  --cds-button-secondary-active: #393939;
+  --cds-button-tertiary: #ffffff;
+  --cds-button-tertiary-hover: #f4f4f4;
+  --cds-button-tertiary-active: #c6c6c6;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #ba1b23;
+  --cds-button-danger-active: #750e13;
+  --cds-button-danger-secondary: #fa4d56;
+  --cds-button-disabled: #525252;
+  --cds-button-separator: #161616;
+
+  --cds-focus: #ffffff;
+  --cds-focus-inset: #161616;
+  --cds-focus-inverse: #0f62fe;
+  --cds-overlay: rgba(22, 22, 22, 0.7);
+  --cds-highlight: #002d9c;
+
+  --cds-support-error: #fa4d56;
+  --cds-support-warning: #f1c21b;
+  --cds-support-success: #42be65;
+  --cds-support-info: #4589ff;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+
+  --cds-notification-background-error: #393939;
+  --cds-notification-background-warning: #393939;
+  --cds-notification-background-success: #393939;
+  --cds-notification-background-info: #393939;
+
+  --cds-skeleton-background: #353535;
+  --cds-skeleton-element: #525252;
+  --cds-shadow-floating: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Theme 4: Gray 100 (High-Contrast Dark Theme) [官方明文]
+ * Layering: #161616 -> #262626 -> #393939 -> #525252 (+1 step lighter per layer)
+ * -------------------------------------------------------------------------- */
+[data-carbon-theme="g100"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cds-background: #161616;
+  --cds-background-hover: rgba(141, 141, 141, 0.16);
+  --cds-background-active: rgba(141, 141, 141, 0.4);
+  --cds-background-selected: rgba(141, 141, 141, 0.24);
+  --cds-background-selected-hover: rgba(141, 141, 141, 0.32);
+  --cds-background-inverse: #f4f4f4;
+  --cds-background-inverse-hover: #e5e5e5;
+  --cds-background-brand: #0f62fe;
+
+  --cds-layer-01: #262626;
+  --cds-layer-02: #393939;
+  --cds-layer-03: #525252;
+  --cds-layer-hover-01: #333333;
+  --cds-layer-hover-02: #474747;
+  --cds-layer-hover-03: #5e5e5e;
+  --cds-layer-selected-01: #393939;
+  --cds-layer-selected-02: #525252;
+  --cds-layer-selected-03: #6f6f6f;
+  --cds-layer-selected-hover-01: #474747;
+  --cds-layer-selected-hover-02: #5e5e5e;
+  --cds-layer-selected-hover-03: #606060;
+  --cds-layer-active-01: #525252;
+  --cds-layer-active-02: #6f6f6f;
+  --cds-layer-active-03: #8d8d8d;
+  --cds-layer-accent-01: #393939;
+  --cds-layer-accent-02: #525252;
+  --cds-layer-accent-03: #6f6f6f;
+  --cds-layer-disabled: #262626;
+
+  --cds-field-01: #262626;
+  --cds-field-02: #393939;
+  --cds-field-03: #525252;
+  --cds-field-hover-01: #333333;
+  --cds-field-hover-02: #474747;
+  --cds-field-hover-03: #5e5e5e;
+
+  --cds-border-subtle-00: #262626;
+  --cds-border-subtle-01: #393939;
+  --cds-border-subtle-02: #525252;
+  --cds-border-subtle-03: #6f6f6f;
+  --cds-border-strong-01: #6f6f6f;
+  --cds-border-strong-02: #8d8d8d;
+  --cds-border-strong-03: #a8a8a8;
+  --cds-border-interactive: #4589ff;
+  --cds-border-inverse: #f4f4f4;
+  --cds-border-disabled: rgba(141, 141, 141, 0.5);
+
+  --cds-text-primary: #f4f4f4;
+  --cds-text-secondary: #c6c6c6;
+  --cds-text-helper: #a8a8a8;
+  --cds-text-placeholder: rgba(244, 244, 244, 0.4);
+  --cds-text-disabled: rgba(244, 244, 244, 0.25);
+  --cds-text-inverse: #161616;
+  --cds-text-on-color: #ffffff;
+  --cds-text-on-color-disabled: rgba(255, 255, 255, 0.25);
+  --cds-text-error: #ff8389;
+
+  --cds-icon-primary: #f4f4f4;
+  --cds-icon-secondary: #c6c6c6;
+  --cds-icon-disabled: rgba(244, 244, 244, 0.25);
+  --cds-icon-inverse: #161616;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-interactive: #ffffff;
+
+  --cds-link-primary: #78a9ff;
+  --cds-link-primary-hover: #a6c8ff;
+  --cds-link-secondary: #a6c8ff;
+  --cds-link-inverse: #0f62fe;
+  --cds-link-visited: #be95ff;
+
+  --cds-interactive: #0f62fe;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0353e9;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #6f6f6f;
+  --cds-button-secondary-hover: #606060;
+  --cds-button-secondary-active: #393939;
+  --cds-button-tertiary: #ffffff;
+  --cds-button-tertiary-hover: #f4f4f4;
+  --cds-button-tertiary-active: #c6c6c6;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #ba1b23;
+  --cds-button-danger-active: #750e13;
+  --cds-button-danger-secondary: #fa4d56;
+  --cds-button-disabled: #525252;
+  --cds-button-separator: #161616;
+
+  --cds-focus: #ffffff;
+  --cds-focus-inset: #161616;
+  --cds-focus-inverse: #0f62fe;
+  --cds-overlay: rgba(22, 22, 22, 0.7);
+  --cds-highlight: #002d9c;
+
+  --cds-support-error: #fa4d56;
+  --cds-support-warning: #f1c21b;
+  --cds-support-success: #42be65;
+  --cds-support-info: #4589ff;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+
+  --cds-notification-background-error: #262626;
+  --cds-notification-background-warning: #262626;
+  --cds-notification-background-success: #262626;
+  --cds-notification-background-info: #262626;
+
+  --cds-skeleton-background: #262626;
+  --cds-skeleton-element: #393939;
+  --cds-shadow-floating: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Adaptive Motion Accessibility (prefers-reduced-motion) [官方明文]
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cds-duration-fast-01: 0ms;
+    --cds-duration-fast-02: 0ms;
+    --cds-duration-moderate-01: 0ms;
+    --cds-duration-moderate-02: 0ms;
+    --cds-duration-slow-01: 0ms;
+    --cds-duration-slow-02: 0ms;
+  }
+}

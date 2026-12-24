@@ -1,0 +1,505 @@
+/* ==========================================================================
+ * Google Material Design 3 (M3 / M3 Expressive) — 生产级 Web Design Tokens
+ * --------------------------------------------------------------------------
+ * 命名空间规范：全部变量统一使用 `--md-*` 前缀。
+ * 基准主题：[官方明文] Material Design 3 Baseline Theme（种子色 #6750A4）
+ * 换算基准：[Web 适配建议] Web 端采用 1dp = 1px、1sp = 1px 基准映射。
+ * 官方参考：
+ *   - https://m3.material.io/styles/color/roles
+ *   - https://m3.material.io/styles/typography/type-scale-tokens
+ *   - https://m3.material.io/styles/shape/shape-scale-tokens
+ *   - https://m3.material.io/styles/elevation/tokens
+ *   - https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 【如何从自定义品牌种子色替换色阶】（[官方明文] HCT Tone 推演法则 + [Web 适配建议]）
+ *
+ * M3 色彩不靠手工凭感觉挑色，而是由 1 个品牌 Seed Color 在 HCT 色彩空间派生
+ * 5 组 Tonal Palette（明度 Tone 0 = 纯黑 → 100 = 纯白）：
+ *   1. Primary（主品牌色，高彩度）
+ *   2. Secondary（同色相或微调的低彩度辅色，Chroma ≈ 16）
+ *   3. Tertiary（色相旋转约 +60° 的对比点缀色，Chroma ≈ 24）
+ *   4. Neutral（极低彩度中性色，Chroma ≈ 4–6，赋予界面极微妙品牌色温）
+ *   5. Neutral Variant（略高彩度中性变体，Chroma ≈ 8，用于描边与副文字）
+ *
+ * Light Mode 关键 Tone 映射（[官方明文]）：
+ *   primary: P40 | on-primary: P100 | primary-container: P90 | on-primary-container: P10
+ *   secondary: S40 | on-secondary: S100 | secondary-container: S90 | on-secondary-container: S10
+ *   tertiary: T40 | on-tertiary: T100 | tertiary-container: T90 | on-tertiary-container: T10
+ *   surface: N98 | surface-dim: N87 | surface-bright: N98
+ *   surface-container-lowest: N100 | -low: N96 | default: N94 | -high: N92 | -highest: N90
+ *   on-surface: N10 | on-surface-variant: NV30 | outline: NV50 | outline-variant: NV80
+ *
+ * Dark Mode 关键 Tone 映射（[官方明文]）：
+ *   primary: P80 | on-primary: P20 | primary-container: P30 | on-primary-container: P90
+ *   secondary: S80 | on-secondary: S20 | secondary-container: S30 | on-secondary-container: S90
+ *   tertiary: T80 | on-tertiary: T20 | tertiary-container: T30 | on-tertiary-container: T90
+ *   surface: N6 | surface-dim: N6 | surface-bright: N24
+ *   surface-container-lowest: N4 | -low: N10 | default: N12 | -high: N17 | -highest: N22
+ *   on-surface: N90 | on-surface-variant: NV80 | outline: NV60 | outline-variant: NV30
+ *
+ * 快速换肤提示（[Web 适配建议]）：
+ *   - 可使用 Google Material Theme Builder 或 `@material/material-color-utilities`
+ *     输入品牌 Hex 生成对应 HCT 色阶后，仅替换下方「1. 色彩角色」区块即可。
+ *   - 商务蓝参考（Seed #1A73E8）：Light primary #1A73E8 / container #D3E3FD / surface #F8F9FF；
+ *     Dark primary #A8C7FA / container #0842A0 / surface #111318。
+ *   - 自然绿参考（Seed #1E6B52）：Light primary #1E6B52 / container #A8F2D3 / surface #F5FBF7；
+ *     Dark primary #8CD6B7 / container #00513B / surface #0F1512。
+ * -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  /* ========================================================================
+   * 1. 色彩角色 · Light Mode（33 项核心 Color Roles）[官方明文]
+   * ======================================================================== */
+
+  /* Primary 主色组 */
+  --md-primary: #6750a4;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #eaddff;
+  --md-on-primary-container: #21005d;
+
+  /* Secondary 辅色组（导航选中胶囊、Tonal 按钮、筛选 Chip 核心色组） */
+  --md-secondary: #625b71;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #e8def8;
+  --md-on-secondary-container: #1d192b;
+
+  /* Tertiary 点缀色组（平衡对比、提示徽章、精选高亮） */
+  --md-tertiary: #7d5260;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ffd8e4;
+  --md-on-tertiary-container: #31111d;
+
+  /* Error 语义错误组 */
+  --md-error: #b3261e;
+  --md-on-error: #ffffff;
+  --md-error-container: #f9dedc;
+  --md-on-error-container: #410e0b;
+
+  /* Surface 与 5 级 Surface Container 色调阶梯（替代重阴影分层） */
+  --md-surface: #fef7ff;
+  --md-surface-dim: #ded8e1;
+  --md-surface-bright: #fef7ff;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f7f2fa;
+  --md-surface-container: #f3edf7;
+  --md-surface-container-high: #ece6f0;
+  --md-surface-container-highest: #e6e0e9;
+
+  /* On-Surface 文本/图标与 Outline 边界 */
+  --md-on-surface: #1d1b20;
+  --md-on-surface-variant: #49454f;
+  --md-outline: #79747e;
+  --md-outline-variant: #cac4d0;
+
+  /* Inverse 反色组（Snackbar、Tooltip 等浮层反差） */
+  --md-inverse-surface: #322f35;
+  --md-inverse-on-surface: #f5eff7;
+  --md-inverse-primary: #d0bcff;
+
+  /* Scrim 遮罩、Shadow 阴影基色与 Surface Tint */
+  --md-scrim: #000000;
+  --md-shadow: #000000;
+  --md-surface-tint: #6750a4;
+
+  /* Fixed 固定色组（明暗主题间保持同明度，常用于媒体覆盖或强调徽标）[官方明文] */
+  --md-primary-fixed: #eaddff;
+  --md-primary-fixed-dim: #d0bcff;
+  --md-on-primary-fixed: #21005d;
+  --md-on-primary-fixed-variant: #4f378b;
+  --md-secondary-fixed: #e8def8;
+  --md-secondary-fixed-dim: #ccc2dc;
+  --md-on-secondary-fixed: #1d192b;
+  --md-on-secondary-fixed-variant: #4a4458;
+  --md-tertiary-fixed: #ffd8e4;
+  --md-tertiary-fixed-dim: #efb8c8;
+  --md-on-tertiary-fixed: #31111d;
+  --md-on-tertiary-fixed-variant: #633b48;
+
+  /* ========================================================================
+   * 2. 交互状态层透明度（State Layers）[官方明文]
+   *    叠加规则：在组件当前底色之上覆盖对应前景色（on-surface / on-primary）
+   *    注：M3 现行规范 Focus/Pressed 为 10%（早期修订曾用 12%，保留兼容令牌）
+   * ======================================================================== */
+  --md-state-hover-opacity: 0.08;
+  --md-state-focus-opacity: 0.10;
+  --md-state-pressed-opacity: 0.10;
+  --md-state-pressed-legacy-opacity: 0.12;
+  --md-state-dragged-opacity: 0.16;
+  --md-state-disabled-container-opacity: 0.12;
+  --md-state-disabled-content-opacity: 0.38;
+  --md-scrim-opacity: 0.32;
+
+  /* ========================================================================
+   * 3. 字体排印体系（Typography · 5 角色 × 3 尺度 + Emphasized）[官方明文]
+   * ======================================================================== */
+  --md-font-plain: "Roboto", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  --md-font-brand: "Google Sans", "Plus Jakarta Sans", "Roboto", "Noto Sans SC", system-ui, sans-serif;
+  --md-font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  /* 字重令牌 */
+  --md-weight-regular: 400;
+  --md-weight-medium: 500;
+  --md-weight-semibold: 600;
+  --md-weight-bold: 700;
+
+  /* Display（英雄区超大标题 / KPI 核心大数字） */
+  --md-typescale-display-large-size: 57px;
+  --md-typescale-display-large-line-height: 64px;
+  --md-typescale-display-large-weight: 400;
+  --md-typescale-display-large-weight-emphasized: 500;
+  --md-typescale-display-large-tracking: -0.25px;
+
+  --md-typescale-display-medium-size: 45px;
+  --md-typescale-display-medium-line-height: 52px;
+  --md-typescale-display-medium-weight: 400;
+  --md-typescale-display-medium-weight-emphasized: 500;
+  --md-typescale-display-medium-tracking: 0px;
+
+  --md-typescale-display-small-size: 36px;
+  --md-typescale-display-small-line-height: 44px;
+  --md-typescale-display-small-weight: 400;
+  --md-typescale-display-small-weight-emphasized: 500;
+  --md-typescale-display-small-tracking: 0px;
+
+  /* Headline（页面主标题 / 弹窗大标题 / 区块重点标题） */
+  --md-typescale-headline-large-size: 32px;
+  --md-typescale-headline-large-line-height: 40px;
+  --md-typescale-headline-large-weight: 400;
+  --md-typescale-headline-large-weight-emphasized: 500;
+  --md-typescale-headline-large-tracking: 0px;
+
+  --md-typescale-headline-medium-size: 28px;
+  --md-typescale-headline-medium-line-height: 36px;
+  --md-typescale-headline-medium-weight: 400;
+  --md-typescale-headline-medium-weight-emphasized: 500;
+  --md-typescale-headline-medium-tracking: 0px;
+
+  --md-typescale-headline-small-size: 24px;
+  --md-typescale-headline-small-line-height: 32px;
+  --md-typescale-headline-small-weight: 400;
+  --md-typescale-headline-small-weight-emphasized: 500;
+  --md-typescale-headline-small-tracking: 0px;
+
+  /* Title（Top App Bar 标题 / 卡片标题 / 列表组头） */
+  --md-typescale-title-large-size: 22px;
+  --md-typescale-title-large-line-height: 28px;
+  --md-typescale-title-large-weight: 400;
+  --md-typescale-title-large-weight-emphasized: 500;
+  --md-typescale-title-large-tracking: 0px;
+
+  --md-typescale-title-medium-size: 16px;
+  --md-typescale-title-medium-line-height: 24px;
+  --md-typescale-title-medium-weight: 500;
+  --md-typescale-title-medium-weight-emphasized: 700;
+  --md-typescale-title-medium-tracking: 0.15px;
+
+  --md-typescale-title-small-size: 14px;
+  --md-typescale-title-small-line-height: 20px;
+  --md-typescale-title-small-weight: 500;
+  --md-typescale-title-small-weight-emphasized: 700;
+  --md-typescale-title-small-tracking: 0.1px;
+
+  /* Body（长文正文 / 常规列表正文 / 辅助说明） */
+  --md-typescale-body-large-size: 16px;
+  --md-typescale-body-large-line-height: 24px;
+  --md-typescale-body-large-weight: 400;
+  --md-typescale-body-large-weight-emphasized: 500;
+  --md-typescale-body-large-tracking: 0.5px;
+
+  --md-typescale-body-medium-size: 14px;
+  --md-typescale-body-medium-line-height: 20px;
+  --md-typescale-body-medium-weight: 400;
+  --md-typescale-body-medium-weight-emphasized: 500;
+  --md-typescale-body-medium-tracking: 0.25px;
+
+  --md-typescale-body-small-size: 12px;
+  --md-typescale-body-small-line-height: 16px;
+  --md-typescale-body-small-weight: 400;
+  --md-typescale-body-small-weight-emphasized: 500;
+  --md-typescale-body-small-tracking: 0.4px;
+
+  /* Label（按钮标签 / Tab / 导航标签 / Chip / 徽章） */
+  --md-typescale-label-large-size: 14px;
+  --md-typescale-label-large-line-height: 20px;
+  --md-typescale-label-large-weight: 500;
+  --md-typescale-label-large-weight-emphasized: 700;
+  --md-typescale-label-large-tracking: 0.1px;
+
+  --md-typescale-label-medium-size: 12px;
+  --md-typescale-label-medium-line-height: 16px;
+  --md-typescale-label-medium-weight: 500;
+  --md-typescale-label-medium-weight-emphasized: 700;
+  --md-typescale-label-medium-tracking: 0.5px;
+
+  --md-typescale-label-small-size: 11px;
+  --md-typescale-label-small-line-height: 16px;
+  --md-typescale-label-small-weight: 500;
+  --md-typescale-label-small-weight-emphasized: 700;
+  --md-typescale-label-small-tracking: 0.5px;
+
+  /* ========================================================================
+   * 4. 圆角阶梯（Shape Scale · 10 级官方令牌含 M3 Expressive）[官方明文]
+   * ======================================================================== */
+  --md-shape-none: 0px;
+  --md-shape-extra-small: 4px;
+  --md-shape-small: 8px;
+  --md-shape-medium: 12px;
+  --md-shape-large: 16px;
+  --md-shape-large-increased: 20px;
+  --md-shape-extra-large: 28px;
+  --md-shape-extra-large-increased: 32px;
+  --md-shape-extra-extra-large: 48px;
+  --md-shape-full: 9999px;
+
+  /* ========================================================================
+   * 5. 海拔阴影与色阶（Elevation · Level 0–5）[官方明文] + [Web 适配建议]
+   *    优先使用 surface-container-* 色阶表达层级，仅在 Elevated/浮层叠阴影
+   * ======================================================================== */
+  --md-elevation-level-0-dp: 0px;
+  --md-elevation-level-1-dp: 1px;
+  --md-elevation-level-2-dp: 3px;
+  --md-elevation-level-3-dp: 6px;
+  --md-elevation-level-4-dp: 8px;
+  --md-elevation-level-5-dp: 12px;
+
+  --md-elevation-0: none;
+  --md-elevation-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.30), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-elevation-2: 0px 1px 2px 0px rgba(0, 0, 0, 0.30), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-elevation-3: 0px 1px 3px 0px rgba(0, 0, 0, 0.30), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+  --md-elevation-4: 0px 2px 3px 0px rgba(0, 0, 0, 0.30), 0px 6px 10px 4px rgba(0, 0, 0, 0.15);
+  --md-elevation-5: 0px 4px 4px 0px rgba(0, 0, 0, 0.30), 0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+  /* ========================================================================
+   * 6. 空间网格、外边距与窗格尺寸（8dp / 4dp Grid）[官方明文]
+   * ======================================================================== */
+  --md-space-0: 0px;
+  --md-space-1: 4px;
+  --md-space-2: 8px;
+  --md-space-3: 12px;
+  --md-space-4: 16px;
+  --md-space-5: 20px;
+  --md-space-6: 24px;
+  --md-space-8: 32px;
+  --md-space-10: 40px;
+  --md-space-12: 48px;
+  --md-space-14: 56px;
+  --md-space-16: 64px;
+
+  /* 布局结构基准尺寸 */
+  --md-margin-compact: 16px;
+  --md-margin-expanded: 24px;
+  --md-pane-spacer: 24px;
+  --md-pane-fixed-min: 360px;
+  --md-pane-fixed-default: 412px;
+  --md-nav-bar-height: 80px;
+  --md-nav-rail-width: 80px;
+  --md-nav-drawer-width: 360px;
+  --md-top-app-bar-small: 64px;
+  --md-top-app-bar-medium: 112px;
+  --md-top-app-bar-large: 152px;
+  --md-side-sheet-max-width: 400px;
+
+  /* ========================================================================
+   * 7. 5 档窗口断点参考令牌（Window Size Classes）[官方明文]
+   *    注：CSS @media 不能直接读取 var()，供 JS 监听与设计审查对齐基准
+   * ======================================================================== */
+  --md-breakpoint-compact-max: 599px;
+  --md-breakpoint-medium-min: 600px;
+  --md-breakpoint-expanded-min: 840px;
+  --md-breakpoint-large-min: 1200px;
+  --md-breakpoint-extra-large-min: 1600px;
+
+  /* ========================================================================
+   * 8. 动效曲线与 16 档时长（Easing & Duration Tokens）[官方明文]
+   * ======================================================================== */
+
+  /* Easing 曲线（Emphasized 与 Standard 体系） */
+  --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-ease-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* Duration 16 档时长（Short / Medium / Long / Extra-long） */
+  --md-duration-short-1: 50ms;
+  --md-duration-short-2: 100ms;
+  --md-duration-short-3: 150ms;
+  --md-duration-short-4: 200ms;
+
+  --md-duration-medium-1: 250ms;
+  --md-duration-medium-2: 300ms;
+  --md-duration-medium-3: 350ms;
+  --md-duration-medium-4: 400ms;
+
+  --md-duration-long-1: 450ms;
+  --md-duration-long-2: 500ms;
+  --md-duration-long-3: 550ms;
+  --md-duration-long-4: 600ms;
+
+  --md-duration-extra-long-1: 700ms;
+  --md-duration-extra-long-2: 800ms;
+  --md-duration-extra-long-3: 900ms;
+  --md-duration-extra-long-4: 1000ms;
+
+  /* 常用语义动效快捷组合（[Web 适配建议]） */
+  --md-motion-state-layer: var(--md-duration-short-2) var(--md-ease-standard-decelerate);
+  --md-motion-enter: var(--md-duration-medium-4) var(--md-ease-emphasized-decelerate);
+  --md-motion-exit: var(--md-duration-short-4) var(--md-ease-emphasized-accelerate);
+  --md-motion-transform: var(--md-duration-long-2) var(--md-ease-emphasized);
+
+  /* M3 Expressive Spring 物理参考令牌（供 Web 弹簧引擎读取）[官方明文] */
+  --md-spring-expressive-fast-spatial-stiffness: 800;
+  --md-spring-expressive-fast-spatial-damping: 0.6;
+  --md-spring-expressive-default-spatial-stiffness: 380;
+  --md-spring-expressive-default-spatial-damping: 0.8;
+  --md-spring-expressive-slow-spatial-stiffness: 200;
+  --md-spring-expressive-slow-spatial-damping: 0.8;
+
+  --md-spring-expressive-fast-effects-stiffness: 3800;
+  --md-spring-expressive-fast-effects-damping: 1;
+  --md-spring-expressive-default-effects-stiffness: 1600;
+  --md-spring-expressive-default-effects-damping: 1;
+  --md-spring-expressive-slow-effects-stiffness: 800;
+  --md-spring-expressive-slow-effects-damping: 1;
+
+  --md-spring-standard-fast-spatial-stiffness: 1400;
+  --md-spring-standard-fast-spatial-damping: 0.9;
+  --md-spring-standard-default-spatial-stiffness: 700;
+  --md-spring-standard-default-spatial-damping: 0.9;
+  --md-spring-standard-slow-spatial-stiffness: 300;
+  --md-spring-standard-slow-spatial-damping: 0.9;
+}
+
+/* ==========================================================================
+ * Dark Mode 覆盖（完整 33 项 Color Roles 与深色微调阴影）[官方明文]
+ * ========================================================================== */
+[data-theme="dark"] {
+  /* Primary 主色组（Tone 80 粉彩主色，避免深底眩光） */
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+
+  /* Secondary 辅色组 */
+  --md-secondary: #ccc2dc;
+  --md-on-secondary: #332d41;
+  --md-secondary-container: #4a4458;
+  --md-on-secondary-container: #e8def8;
+
+  /* Tertiary 点缀色组 */
+  --md-tertiary: #efb8c8;
+  --md-on-tertiary: #492532;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd8e4;
+
+  /* Error 语义错误组 */
+  --md-error: #f2b8b5;
+  --md-on-error: #601410;
+  --md-error-container: #8c1d18;
+  --md-on-error-container: #f9dedc;
+
+  /* Surface 与 5 级 Surface Container（深色模式越高阶越浅） */
+  --md-surface: #141218;
+  --md-surface-dim: #141218;
+  --md-surface-bright: #3b383e;
+  --md-surface-container-lowest: #0f0d13;
+  --md-surface-container-low: #1d1b20;
+  --md-surface-container: #211f26;
+  --md-surface-container-high: #2b2930;
+  --md-surface-container-highest: #36343b;
+
+  /* On-Surface 文本/图标与 Outline 边界 */
+  --md-on-surface: #e6e0e9;
+  --md-on-surface-variant: #cac4d0;
+  --md-outline: #938f99;
+  --md-outline-variant: #49454f;
+
+  /* Inverse 反色组 */
+  --md-inverse-surface: #e6e0e9;
+  --md-inverse-on-surface: #322f35;
+  --md-inverse-primary: #6750a4;
+
+  /* Scrim、Shadow 与 Surface Tint */
+  --md-scrim: #000000;
+  --md-shadow: #000000;
+  --md-surface-tint: #d0bcff;
+
+  /* 深色模式阴影增强环境对比度（核心层级仍由 Surface Container 承担）[Web 适配建议] */
+  --md-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.45);
+  --md-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.45);
+  --md-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.30), 0px 1px 3px 0px rgba(0, 0, 0, 0.45);
+  --md-elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.30), 0px 2px 3px 0px rgba(0, 0, 0, 0.45);
+  --md-elevation-5: 0px 8px 12px 6px rgba(0, 0, 0, 0.30), 0px 4px 4px 0px rgba(0, 0, 0, 0.45);
+}
+
+/* 跟随系统深色偏好（仅当未显式指定 data-theme="light" 时生效）[Web 适配建议] */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --md-primary: #d0bcff;
+    --md-on-primary: #381e72;
+    --md-primary-container: #4f378b;
+    --md-on-primary-container: #eaddff;
+    --md-secondary: #ccc2dc;
+    --md-on-secondary: #332d41;
+    --md-secondary-container: #4a4458;
+    --md-on-secondary-container: #e8def8;
+    --md-tertiary: #efb8c8;
+    --md-on-tertiary: #492532;
+    --md-tertiary-container: #633b48;
+    --md-on-tertiary-container: #ffd8e4;
+    --md-error: #f2b8b5;
+    --md-on-error: #601410;
+    --md-error-container: #8c1d18;
+    --md-on-error-container: #f9dedc;
+    --md-surface: #141218;
+    --md-surface-dim: #141218;
+    --md-surface-bright: #3b383e;
+    --md-surface-container-lowest: #0f0d13;
+    --md-surface-container-low: #1d1b20;
+    --md-surface-container: #211f26;
+    --md-surface-container-high: #2b2930;
+    --md-surface-container-highest: #36343b;
+    --md-on-surface: #e6e0e9;
+    --md-on-surface-variant: #cac4d0;
+    --md-outline: #938f99;
+    --md-outline-variant: #49454f;
+    --md-inverse-surface: #e6e0e9;
+    --md-inverse-on-surface: #322f35;
+    --md-inverse-primary: #6750a4;
+    --md-surface-tint: #d0bcff;
+    --md-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.45);
+    --md-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.30), 0px 1px 2px 0px rgba(0, 0, 0, 0.45);
+    --md-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.30), 0px 1px 3px 0px rgba(0, 0, 0, 0.45);
+    --md-elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.30), 0px 2px 3px 0px rgba(0, 0, 0, 0.45);
+    --md-elevation-5: 0px 8px 12px 6px rgba(0, 0, 0, 0.30), 0px 4px 4px 0px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ==========================================================================
+ * 无障碍动效降级（Reduced Motion）[官方明文] + [Web 适配建议]
+ * ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-duration-short-1: 1ms;
+    --md-duration-short-2: 1ms;
+    --md-duration-short-3: 1ms;
+    --md-duration-short-4: 1ms;
+    --md-duration-medium-1: 1ms;
+    --md-duration-medium-2: 1ms;
+    --md-duration-medium-3: 1ms;
+    --md-duration-medium-4: 1ms;
+    --md-duration-long-1: 1ms;
+    --md-duration-long-2: 1ms;
+    --md-duration-long-3: 1ms;
+    --md-duration-long-4: 1ms;
+    --md-duration-extra-long-1: 1ms;
+    --md-duration-extra-long-2: 1ms;
+    --md-duration-extra-long-3: 1ms;
+    --md-duration-extra-long-4: 1ms;
+  }
+}
